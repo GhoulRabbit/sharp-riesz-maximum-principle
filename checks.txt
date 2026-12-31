@@ -1,0 +1,6 @@
+PASS  Surface areas, mean absolute coordinate and gamma factors for 1 <= k <= 31
+PASS  35 scalar marginal comparisons including both equality cases
+PASS  930 projected order-one triangle identities in rational arithmetic
+PASS  Same and opposite rays sum to 2 pi^2 after both multiplicities
+PASS  162 radial integration-by-parts identities in rational arithmetic
+PASS  80 annular integrals, line normalization and thin-annulus obstruction

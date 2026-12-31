@@ -1,0 +1,2266 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[hmargin=27mm,top=23mm,bottom=25mm]{geometry}
+\usepackage{amsmath,amsthm,amssymb,fontspec,unicode-math,microtype,needspace,etoolbox}
+\usepackage[hidelinks,unicode]{hyperref}
+\setmainfont{Times New Roman}
+\setmathfont{texgyretermes-math.otf}
+\hypersetup{pdftitle={Sharp growth in the maximum principle for Riesz transforms},pdfauthor={Zirun Nie},pdflang={en}}
+\setlength{\emergencystretch}{2em}
+\setlength{\parskip}{6bp}
+\setlength{\parindent}{1.15em}
+\raggedbottom
+\widowpenalty=8000
+\clubpenalty=8000
+\AtBeginDocument{\fontsize{12bp}{19bp}\selectfont}
+\pretocmd{\section}{\Needspace{7\baselineskip}}{}{}
+\pretocmd{\subsection}{\Needspace{5\baselineskip}}{}{}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\numberwithin{equation}{section}
+\newcommand{\R}{\mathbb R}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\DD}{\mathcal D}
+\newcommand{\KK}{\mathcal K}
+\newcommand{\GG}{\mathcal G}
+\newcommand{\arxiv}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\supp}{supp}
+\DeclareMathOperator{\dist}{dist}
+\DeclareMathOperator{\Lip}{Lip}
+\newcommand{\av}{\mathop{\rlap{\kern.21em\raise.04ex\hbox{\scriptsize$-$}}\int}\nolimits}
+\newcommand{\sph}[1]{\mathbb S^{#1-1}}
+\newcommand{\od}{\omega_d}
+\newcommand{\ok}{\omega_k}
+\newcommand{\M}{\mathcal M}
+\newcommand{\Plane}{\mathcal P}
+\newcommand{\Lop}{\mathcal L}
+\newcommand{\PV}{\operatorname{pv}}
+\newcommand{\an}{\mathfrak a}
+\hyphenation{OpenAI}
+\begin{document}
+\begin{center}
+{\fontsize{18bp}{22bp}\selectfont\bfseries Sharp growth in the maximum principle\\
+for Riesz transforms\par}
+\vspace{6pt}{\large Zirun Nie\par}
+{\small Qiuzhen College, Tsinghua University\par}
+\vspace{3pt}Version 1.0, 31 December 2026
+\end{center}
+\noindent\textbf{Abstract.}
+We prove that the optimal constant in the Eiderman--Nazarov maximum
+principle in dimension three is asymptotic to $1/(2-s)$ as $s$ tends
+to two from below. This answers Question~4 in the collection on Riesz
+transforms curated by Ivanisvili. In each fixed dimension we compute
+the leading coefficient at $s=d-1$, uniformly over injective linear
+observations. We also prove $(1-s)C_*(d,s)\to2/\pi$ as $s\uparrow1$
+uniformly in all dimensions $d\ge2$. For this limit we treat arbitrary
+norms and all hard truncations, and obtain the sharp growth bound
+even for weak fields of measures with unbounded support.
+We identify the common leading profile of all radial truncations. On $m$-planes we find the exact
+constant in any norm for $m-1\le s<m$, $s>0$, including signed
+densities.
+Near codimension one, a first variation of the field strength
+detects the tangential flux of a source on a limiting hyperplane.
+Near order one, positivity of a triangle matrix forces concentration
+on a line even in varying dimensions. We compute the first-order
+contribution of collinear triples on each logarithmic shell and
+compare the two boundary terms at the first drop in density.
+
+\section{The sharp constants}
+
+For $0<s<d$ and a nonnegative measure $\mu$ on $\R^d$ with continuous
+density of compact support, put
+\[
+ K_s(x)=x|x|^{-s-1},\qquad
+ R_s\mu(x)=\int K_s(x-z)\,d\mu(z).
+\]
+Let $C_*(d,s)$ be the least constant in
+\begin{equation}\label{mp}
+ \sup_{\R^d}|R_s\mu|\le C_*(d,s)\sup_{\supp\mu}|R_s\mu|.
+\end{equation}
+Finiteness of this number is Conjecture~1.1 of Eiderman and
+Nazarov~\cite{EN}. In dimension three, harmonicity gives
+$C_*(3,2)=1$. On the other hand densities close to
+$|y|^{s-2}$ on a plane give
+$\liminf_{s\uparrow2}(2-s)C_*(3,s)\ge1$ \cite[Theorems A and B]{IM}.
+Question~4 in \cite[Section 8.3]{IM} asks whether this product is bounded.
+
+Write $\omega_j=2\pi^{j/2}/\Gamma(j/2)$ for the area of the unit sphere
+in $\R^j$, with $\omega_1=2$.
+\begin{theorem}\label{main}
+For each fixed $d\ge2$,
+\[
+ \lim_{s\uparrow d-1}(d-1-s)C_*(d,s)
+ =\frac{2\omega_{d-1}}{\omega_d}
+ =\frac{2\Gamma(d/2)}{\sqrt{\pi}\,\Gamma((d-1)/2)} .
+\]
+In particular the limits in dimensions two and three are $2/\pi$
+and $1$, respectively.
+\end{theorem}
+
+The sharp asymptotic holds also when the field is measured in a
+varying ellipsoidal norm. Let $A$ be an injective linear map of $\R^d$
+into a Euclidean space. Write $C_A(d,s)$ for the constant in
+\eqref{mp} with $A R_s\mu$ in place of $R_s\mu$ on both sides. Denote
+the singular values of $A$ by
+$0<a=a_1\le\cdots\le a_d=b$.
+For $1\le m<d$ define
+\begin{align}
+ \an_m(A)&=\frac b{\omega_m}\int_{\sph{m}}
+       \left(\sum_{i=1}^m\frac{\theta_i^2}{a_i^2}\right)^{1/2}
+        \,d\theta, \label{a}\\
+ \rho_m(s)&=\frac{\Gamma((m-s)/2)\Gamma((m+1)/2)}
+                   {\Gamma(m/2)\Gamma((m+1-s)/2)},\qquad 0<s<m .
+ \label{rho}
+\end{align}
+Here and below spherical integrals use surface measure. An isometry has
+$\an_m=1$. In general $\an_m$ lies between $1$ and $b/a$.
+
+\begin{theorem}\label{linear}
+Put $k=d-1$. For fixed $d\ge2$,
+\[
+ \lim_{s\uparrow k}\ \sup_A\left|
+    \frac{C_A(d,s)}{\an_k(A)\rho_k(s)}-1\right|=0.
+\]
+The supremum runs over all injective linear maps, with no restriction on
+$b/a$.
+\end{theorem}
+
+For example, let $A$ multiply one coordinate by $\delta\in(0,1]$ and
+leave the others fixed. As $s\uparrow k$ and $\delta\downarrow0$ at
+arbitrary relative rates, we obtain
+\[
+  \delta(k-s)C_A(d,s)\longrightarrow 2/\pi.
+\]
+Indeed $\delta\an_k(A)$ tends to the spherical mean of $|\theta_1|$,
+which is $\omega_{k+1}/(\pi\omega_k)$. Thus a single almost invisible
+direction changes the coefficient even after division by the condition
+number when $d\ge3$.
+
+\begin{theorem}\label{planes}
+Let $1\le m<d$ and $m-1\le s<m$, $s>0$. For measures
+$f\,\HH^m|_P$ with $P$ an arbitrary affine $m$-plane and
+$f\in C_c(P)$ real, the best constant in
+\[
+ \sup_{\R^d}|A R_s\mu|\le \Plane_A(d,m,s)\sup_{\supp\mu}|A R_s\mu|
+\]
+is
+\[
+ \Plane_A(d,m,s)=\an_m(A)\rho_m(s).
+\]
+The same value holds for nonnegative densities alone. It suffices in the
+lower bound to take the plane spanned by the $m$ weakest right singular
+directions and observe along a strongest right singular direction
+perpendicular to the plane. For continuous nonnegative densities in
+$\R^d$ we have
+\begin{equation}\label{boost}
+ C_A(d,s)\ge \sqrt{1+\an_m(A)^2\rho_m(s)^2}.
+\end{equation}
+\end{theorem}
+
+Theorems~\ref{linear} and~\ref{planes} show that the ratio of the ambient
+constant to the hyperplane constant tends to one uniformly in $A$,
+although \eqref{boost} gives a strict gap at each fixed order in this
+range. Theorem~\ref{main} follows on taking $A=I$ since
+$(k-s)\rho_k(s)\to2\omega_k/\omega_{k+1}$.
+
+The second endpoint is the first integer. We measure growth over
+all open balls by
+\[
+ \Lambda_s(\mu)=\sup_{p\in\R^d,\ t>0}\frac{\mu(B(p,t))}{t^s}.
+\]
+For the same class of nonnegative ambient densities as in \eqref{mp},
+write $D_*(d,s)$ for the optimal constant in
+$\Lambda_s(\mu)\le D_*(d,s)\sup_{\supp\mu}|R_s\mu|$.
+
+For any norm $N$ on $\R^d$ let $C_N(d,s)$ be the constant in
+\eqref{mp} with both fields measured in $N$, and define
+\begin{equation}\label{orth}
+ \kappa_\perp(N)=\max_{\substack{|n|=|v|=1\\n\perp v}}
+                      N(n)/N(v).
+\end{equation}
+For $N(z)=|Az|$ we have $\kappa_\perp(N)=b/a$.
+
+\begin{theorem}\label{orderone}
+As $s\uparrow1$, we have
+\begin{align*}
+ (1-s)\frac{C_N(d,s)}{\kappa_\perp(N)}&\longrightarrow \frac2\pi,
+ & (1-s)D_*(d,s)&\longrightarrow \frac4{\pi^2}
+\end{align*}
+uniformly over $d\ge2$ and all norms $N$ on $\R^d$. In particular
+the first limit holds for $C_*(d,s)$ with $\kappa_\perp=1$.
+\end{theorem}
+
+Theorem~\ref{osc} obtains the same growth coefficient $4/\pi^2$
+from an integral oscillation of a weak field. It applies to arbitrary
+nonnegative measures of finite $s$-growth admitting such a field,
+even with unbounded support. Theorem~\ref{truncsharp} extends the
+first limit in Theorem~\ref{orderone} to all hard truncations in
+the same weak formulation. In fact it determines their vector
+profile as a function of the distance from the support. For annuli
+the sharp coefficient depends explicitly on the ratio of the radii.
+On planes, Theorem~\ref{body} gives a formula in any norm for every
+order in Theorem~\ref{planes}.
+
+\subsection{Earlier results and the new steps}
+Eiderman and Nazarov~\cite{EN} proved \eqref{mp} for $0<s<1$,
+and for radial densities at all orders. The order $(1-s)^{-1}$ below
+one, with absolute comparison constants, and a lower bound for
+$C_A$ in terms of $b/a$ were obtained in \cite[Theorems 1.1 and 1.3]{N}.
+Theorem 1.4 and Section 4 there also treat oscillation and hard
+truncations. Here we determine the constants to leading order and
+identify the vector change under truncation.
+For $A=I$ the plane theorem for $m\ge2$ and the lower bound
+\eqref{boost} are Theorems A and C of \cite{IM}. The bound in
+\cite[Theorem 1.3]{N} has $(b/a)c_m$ in place of $\an_m(A)$ in
+\eqref{boost}, where $c_m$ is the mean of $|\theta_1|$ on
+$\sph m$. These factors agree for $m=1$. For $m\ge2$ the new
+factor is strictly larger for each injective $A$. It retains all
+$m$ small singular values. A scalar inequality for a marginal of
+the extension kernel gives the upper bound for oblique planes and
+covers the line case, where a negative first moment used in higher
+dimensions diverges. For the lower bound we realize the gradient of
+a support function by applying a positive Riesz potential to its
+Laplacian. This works for every centrally symmetric convex body.
+
+For $d\ge3$ the recent paper \cite[Theorems 1 and 2]{IC} excludes
+nonzero reflectionless measures of $s$-growth and proves finiteness
+of $C_*(d,s)$ for $s$ sufficiently close to $d-1$ from below.
+Its proof uses compactness, a stress tensor and the linearization about
+a hyperplane. We use that approach for fields which are small on the
+support at precisely the scale $\eps=d-1-s$. Passing first to a
+reflectionless measure at a fixed order would discard the information
+needed to find the constant.
+
+Here is the reason for the coefficient in Theorem~\ref{main}.
+Normalize the largest field strength to one. If the field on the support
+has size at most $L\eps$, first-order rescaling gives a vector function
+$G$ on the limiting hyperplane with $|G|\le L$. Take the plane to be
+$\{h=0\}$ in coordinates $(y,h)\in\R^k\times\R$. A function
+$H\ge\log|h|$ has a Laplacian consisting of a nonpositive term and the
+divergence of a vector measure on the plane. The increase in the
+spherical mean of $H$ between radii one and $R$ is at most
+\[
+ \frac2{\omega_d}\int_1^R
+    \int_{\sph{k}} G(r\theta)\cdot(\theta,0)\,d\theta\,\frac{dr}{r}
+ \le \frac{2L\omega_k}{\omega_d}\log R .
+\]
+Averages in the radius make this calculation valid for distributional
+solutions. The mean of $\log|h|$ itself increases by $\log R$, which
+forces $L\ge\omega_d/(2\omega_k)$. The normal component of $G$
+drops out. This is essential for the anisotropic result. We also show
+that equality in the flux bound determines the limiting support field
+on large annuli.
+
+The endpoint compactness and the stress calculation in
+Sections~\ref{compact}--\ref{deficit} develop the arguments of
+\cite[Sections 3--9]{IC}. We give the details for nonzero support
+fields, including dimension two. An exponential test cut off along a
+cone transfers a bound in the upper half-space to both sides of the
+support in a single estimate.
+
+Sections~\ref{onecompact} and~\ref{shells} prove
+Theorem~\ref{orderone}. Here the ambient dimension may tend to infinity
+and a particular plane need not be available for taking weak limits.
+We use a triangle matrix to find a two-dimensional space carrying the
+relevant directions, which confines almost all the local mass to a
+thin tube about a line. Suppose the limiting line has density $u$ at
+a given scale. Each full logarithmic shell at such a scale contributes
+at least $(1-s)2\pi^2u^2$ to first order in the projected trace. The
+field on the support can absorb at most $4Mu$ to first order, where
+$M$ is the support bound. The sharp comparison follows by stopping
+when the density first falls to a prescribed value. This permits
+arbitrarily many shells and requires no quantitative rate of
+convergence to a line. For weak fields the best local constants can
+drift across scales. Their entire leading contribution cancels a
+boundary square after integration by parts in the radius.
+
+\section{Fields on planes}
+
+Write $\alpha=1+m-s\in(1,2]$ and let $V$ be a random vector in
+$\R^m$ with density
+\[
+ p(v)=\frac{\Gamma((m+\alpha)/2)}
+              {\pi^{m/2}\Gamma(\alpha/2)}
+                 (1+|v|^2)^{-(m+\alpha)/2}.
+\]
+A direct beta integral gives $\mathbb E|V|=\rho_m(s)$.
+Set
+\[
+ c_m=\frac1{\omega_m}\int_{\sph{m}}|\theta_1|\,d\theta
+     =\frac{\Gamma(m/2)}{\sqrt\pi\,\Gamma((m+1)/2)}.
+\]
+This includes $c_1=1$.
+
+\subsection{A one-dimensional estimate}
+For each unit vector $\theta$, $Z=\theta\cdot V$ has density
+$C_\delta(1+t^2)^{-1-\delta/2}$, with $\delta=m-s\in(0,1]$.
+Here $C_\delta$ normalizes the integral to one.
+In particular $\mathbb E|Z|=c_m\rho_m(s)$.
+\begin{lemma}\label{scalar}
+For real $q,t$,
+\[
+  \mathbb E|q+tZ|\le (\mathbb E|Z|)\sqrt{q^2+t^2}.
+\]
+\end{lemma}
+\begin{proof}
+By scaling, symmetry and continuity it suffices to take $t=1$ and
+$q\ge0$. With $\Phi(q)=\mathbb E|q+Z|$ we have
+\[
+ \Phi'(q)=2C_\delta\int_0^q(1+v^2)^{-1-\delta/2}\,dv,\qquad
+ \Phi(q)-q\Phi'(q)=\frac{2C_\delta}{\delta}(1+q^2)^{-\delta/2}.
+\]
+The derivative of $\Phi(q)/\sqrt{1+q^2}$ has the sign of
+$\Phi'(q)-q(\Phi(q)-q\Phi'(q))$. This expression vanishes at zero
+and its derivative is
+$-2C_\delta(1-\delta)(1+q^2)^{-\delta/2}/\delta$.
+\end{proof}
+
+\subsection{The upper bound for oblique planes}
+Translate $P$ through the origin. Identify $V$ with a vector of $P$
+using orthonormal coordinates. Put $F=R_s\mu|_P$, a field taking
+values in $P$. We use the extension formula and the componentwise
+maximum principle on $P$ from
+\cite[Theorem 3.4 and Proposition 3.7]{IM}. With our sign convention
+they read, for $x\in P$, $n\perp P$, $|n|=1$, $h>0$,
+\begin{align}
+ R_s\mu(x+hn)&=\mathbb E\big[F(x+hV)+n(V\cdot F(x+hV))\big],
+                      \label{poisson}\\
+ \sup_P|AF|&=\sup_{\supp\mu}|AF|=:M. \label{inplane}
+\end{align}
+Indeed, the componentwise assertion applies to
+$u\cdot AF$ for each constant output vector $u$. Both results hold
+for signed continuous densities, including $m=1$ and $0<s<1$.
+The scalar $h$ in \eqref{poisson} is the distance from the plane.
+
+Write $A_P=A|_P$ and $D=(A_P^* A_P)^{-1/2}$ on $P$.
+Then $A_PD$ is an isometry, so $|D^{-1}F|\le M$.
+Pairing \eqref{poisson} with a unit output vector $u$ and writing
+$t=u\cdot An$, we get
+\begin{align*}
+ u\cdot A R_s\mu(x+hn)
+ &\le M\,\mathbb E\,|D A_P^*u+tDV|\\
+ &=\frac{M}{c_m\omega_m}\int_{\sph{m}}
+    \mathbb E\big|u\cdot A D\theta+t(D\theta\cdot V)\big|\,d\theta.
+\end{align*}
+By Lemma~\ref{scalar} the integrand is at most
+\[
+ c_m\rho_m(s)\sqrt{(u\cdot A D\theta)^2+(u\cdot An)^2|D\theta|^2}
+ \le c_m\rho_m(s)\, b|D\theta|.
+\]
+For the last inequality, project $A^*u$ onto the orthonormal pair
+$D\theta/|D\theta|,n$. This step accounts for the possibility that
+$An$ has a component in $A(P)$.
+The $i$th smallest singular value of $A_P$ is at least $a_i$ by
+the minimum--maximum principle. Diagonalizing $D$ now gives the bound
+$M\an_m(A)\rho_m(s)$, as claimed. On the plane itself use
+\eqref{inplane} and $\rho_m(s)\ge1$, the latter following also from
+Lemma~\ref{scalar} with $t=0$ and $c_m\le1$.
+
+\subsection{Realizing the gradient of a support function}
+The upper estimate allowed the trace at each point of $P$ to vary
+independently in a convex set. To see why this relaxation is sharp,
+fix a norm on $\R^d$ with closed unit ball $B$ and put $C=B\cap P$.
+The supporting vector that maximizes a linear functional at $z$
+is $\nabla h_C(z)$ when the support function
+$h_C(z)=\max_{w\in C}w\cdot z$ is differentiable there. A positive
+Riesz potential of the Laplacian of $h_C$ realizes all these vectors
+in one field. The argument works for every centrally symmetric convex
+body, including bodies beyond the reach of positive sums of segments.
+
+For example, in $\R^3$ take $h(x)=\|x\|_4$, the support function of
+the $\ell^{4/3}$ unit ball, smooth off zero. Every segment centered at
+zero has a support function satisfying the Hlawka inequality
+\[
+ h(x)+h(y)+h(z)+h(x+y+z)\ge h(x+y)+h(y+z)+h(z+x).
+\]
+This is the scalar absolute value inequality, obtained by taking two
+arguments nonnegative and ordering the opposite magnitude relative
+to them and to their sum. It is preserved under sums and limits.
+For the three permutations of $(-1,1,1)$ the proposed $h$ instead
+gives $4\cdot3^{1/4}<6$.
+
+\begin{lemma}\label{trace}
+Let $h$ be the support function of a centrally symmetric convex body
+centered at zero in $\R^m$, smooth off zero. Put $\delta=m-s$ and
+$\kappa=1-\delta$. For $m-1\le s<m$, $s>0$, there exists an even
+nonnegative continuous function $f$ off zero, homogeneous of degree
+$-\delta$, with the following property. The functions
+\[
+ \eta_N(y)=(1-N^{-1}|\log|y||)_+,\qquad f_N=\eta_N f,
+ \qquad \eta_N(0)=f_N(0)=0
+\]
+give continuous densities of compact support and
+\begin{equation}\label{tracebound}
+ \sup_{x\ne0}|R_s(f_N\,dy)(x)-\eta_N(x)\nabla h(x)|
+           \le C_{h,m,s}/N .
+\end{equation}
+The fields vanish at zero.
+\end{lemma}
+\begin{proof}
+Use the Fourier convention $e^{-ix\cdot\xi}$. For $0<\kappa<1$
+the distributional divergence of $K_s$ in the plane acts by
+\[
+ \langle\operatorname{div}K_s,\phi\rangle
+ =\kappa\int_{\R^m}\frac{\phi(0)-\phi(y)}{|y|^{m+\kappa}}\,dy.
+\]
+Indeed, integrate by parts outside a ball of radius $r$. The boundary
+term is $\omega_m r^{-\kappa}\phi(0)+O_\phi(r^{1-\kappa})$.
+Its Fourier multiplier is $d_\kappa|\xi|^\kappa$ with
+\[
+ d_\kappa=\kappa\int_{\R^m}
+       (1-\cos y_1)|y|^{-m-\kappa}\,dy>0.
+\]
+For $\kappa=0$, the divergence is $\omega_m\delta_0$ and we take
+$d_0=\omega_m$.
+
+Let $q=\Delta h$ and put $f=d_\kappa^{-1} I_\kappa q$. Here
+$I_0$ is the identity and $I_\kappa$ has multiplier
+$|\xi|^{-\kappa}$, given by convolution with
+\[
+ \frac{\Gamma((m-\kappa)/2)}
+      {2^\kappa\pi^{m/2}\Gamma(\kappa/2)}|y|^{\kappa-m}.
+\]
+The formula follows by integrating the Gaussian heat kernel against
+$t^{\kappa/2-1}dt/\Gamma(\kappa/2)$. Convexity gives $q\ge0$.
+For $m\ge2$, $q$ is an even density bounded by $C/|y|$, with no
+atom at zero since $\nabla h$ is bounded. For $m=1$ it is a
+positive multiple of $\delta_0$ and $\kappa=s>0$. The potential
+integral for $\kappa>0$ converges off zero, including at infinity
+because $\kappa<1$. It gives the claimed continuity and homogeneity.
+
+We claim that
+\[
+ F(x)=\lim_{R\to\infty}\int_{|y|<R}K_s(x-y) f(y)\,dy
+     =\nabla h(x)\qquad (x\ne0).
+\]
+Scale $|x|$ to one. Inside $|y|\le2$ the integral is absolutely
+bounded since $s<m$ and $\delta<m$. Outside, subtract $K_s(-y)$
+by oddness and bound the difference by $C|y|^{-1-s}$. This proves
+convergence, a uniform bound for all truncations and continuity off
+zero of the limit. Away from frequency zero,
+$\widehat{\operatorname{div} F}=\widehat q$ and
+$\widehat{\operatorname{curl} F}=0$. For precision, test with a
+Schwartz function whose Fourier transform has compact support disjoint
+from zero. Convolution of this test with $K_s$ is Schwartz since
+$K_s$ is curl free and its divergence has the multiplier above.
+Thus radial truncation may be removed on the source side as well,
+giving the multiplier identity. The formula for $I_\kappa q$ on
+these tests follows by absolute integration against $q$ and the
+positive kernel. The difference $F-\nabla h$ consequently has
+Fourier support at zero, so it is a polynomial. It is bounded and
+odd, hence zero.
+
+Subtract $\eta_N(x) F(x)$ from the truncated-profile field.
+After scaling $x$ to a unit vector $e$, the cutoff difference is
+bounded by $|\log|y||/N$ in the rescaled variable. For $|y|\le2$
+use integrability of
+$|e-y|^{-s}|y|^{-\delta}|\log|y||$ uniformly in $e$. For $|y|>2$
+subtract $K_s(-y)$ as above and use
+$\int_2^\infty r^{-2}\log r\,dr<\infty$. This proves
+\eqref{tracebound}. The assertion at zero follows from oddness.
+\end{proof}
+
+\subsection{The exact plane constant for a general norm}
+Here and below we translate the affine plane through zero and use
+$P$ for its direction space. Write $B^\circ=\{\ell:\ell\cdot z\le1\text{ for }z\in B\}$ for the
+polar body and $\pi_P$ for orthogonal projection onto $P$.
+Let $\Plane_B(P,s)$ be the optimal ratio with the fixed plane $P$
+and the norm with unit ball $B$ on both sides of the inequality in
+Theorem~\ref{planes}.
+\begin{theorem}\label{body}
+For $1\le m<d$, $m-1\le s<m$, $s>0$, one has
+\[
+ \Plane_B(P,s)=
+ \sup_{\substack{|n|=1,\ n\perp P\\ \ell\in B^\circ}}
+       \mathbb E\,h_{B\cap P}\big(\pi_P\ell+(\ell\cdot n)V\big).
+\]
+This holds for signed continuous densities of compact support and for
+the subclass of nonnegative ones.
+\end{theorem}
+\begin{proof}
+By the componentwise maximum principle the trace normalized by its
+support bound lies in $C=B\cap P$ everywhere. The extension formula
+\eqref{poisson} gives the stated upper bound off the plane. The
+supremum is at least one by convexity, since $\mathbb EV=0$ and
+$\sup_{\ell\in B^\circ}h_C(\pi_P\ell)=1$.
+
+Assume first that $h_C$ is smooth off zero. Fix $n,\ell$ and put
+$z=\pi_P\ell$, $t=\ell\cdot n$. By symmetry take $t\ge0$. For $t=0$
+the proposed value is at most one, already obtained as a lower
+bound by taking any nonzero nonnegative density. Its field is nonzero
+off the plane by positivity of the normal component. For $t>0$ use
+Lemma~\ref{trace} with $h=h_C$. The fields on $P$ lie in
+$(1+O(1/N))C$ since $\nabla h_C(x)\in C$ for $x\ne0$.
+Evaluate at $z/t+n$. The pairing with $\ell$ tends to
+\[
+ \mathbb E\big[(z+tV)\cdot\nabla h_C(z/t+V)\big]
+     =\mathbb E h_C(z+tV)
+\]
+by \eqref{poisson}, dominated convergence and positive homogeneity.
+This proves the matching lower bound. In general average $h_C$ over
+rotations with a smooth approximate identity at the identity rotation.
+The resulting smooth support functions off zero are even and converge
+uniformly on the unit sphere. Their bodies lie in $(1+o(1))C$ and
+their expectations converge by $\mathbb E|V|<\infty$. The same
+lower bound follows. In dimension one smoothness off zero is automatic.
+\end{proof}
+
+For the ellipsoid $B=\{z:|Az|\le1\}$ choose $P$ spanned by the
+first $m$ right singular vectors and $n$ a last one orthogonal to $P$.
+Then $h_C(z)=|Dz|$. In the preceding theorem take $\ell=bn\in B^\circ$.
+The expectation is $b\mathbb E|DV|=\an_m(A)\rho_m(s)$, proving the
+plane assertion of Theorem~\ref{planes}. In fact the positive
+densities in Lemma~\ref{trace} are even, so at $n$ their field is
+parallel to $n$ and tends to $\an_m(A)\rho_m(s)n/b$.
+
+\subsection{The maximum and sum norms on lines}
+For $N=\|\cdot\|_\infty$ or $N=\|\cdot\|_1$ on $\R^d$,
+\begin{equation}\label{ell}
+ \kappa_\perp(N)=\sqrt{d-1},\qquad
+ \sup_{\dim P=1}\Plane_B(P,s)=\mathbb E|1+\sqrt{d-1}\,Z|,
+\end{equation}
+where $Z$ has the law in Lemma~\ref{scalar} with $m=1$. Thus
+in dimension two the coefficient in Theorem~\ref{orderone} is
+$2/\pi$, although comparison with the Euclidean norm alone loses
+a factor $\sqrt2$.
+
+To see this, take orthogonal unit vectors $v,n$ and $\ell\in B^\circ$.
+The coefficients of $1,Z$ inside the absolute value in
+Theorem~\ref{body} are $\ell\cdot v/N(v)$ and $\ell\cdot n/N(v)$.
+Their absolute values are at most $1,\kappa_\perp(N)$, respectively.
+Symmetry and convexity give monotonicity in each absolute coefficient.
+In the maximum norm,
+$|n_i|^2\le1-v_i^2\le(d-1)\|v\|_\infty^2$. Take $v$ with all
+coordinates $1/\sqrt d$, $n$ along the projection of the first
+coordinate vector onto $v^\perp$, and $\ell$ that coordinate vector.
+Both bounds are attained. In the sum norm,
+\[
+ \|n\|_1^2\le\max_{\sigma\in\{-1,1\}^d}
+      (d-(\sigma\cdot v)^2)\le d-2+\|v\|_1^2\le(d-1)\|v\|_1^2 ,
+\]
+by expanding the square. Take $v$ the first coordinate vector,
+$n=(0,1,\ldots,1)/\sqrt{d-1}$ and $\ell=(1,\ldots,1)$.
+This proves \eqref{ell}.
+
+\subsection{A background field}
+
+Write $D_0=\an_m(A)\rho_m(s)$. To pass to ambient densities we use
+the displaced construction of \cite[Section 5]{N}. On the unit sphere
+take constant positive surface density scaled so that the field at $n$
+is $Bn/b$, with $B>0$. The field has constant positive length there
+by symmetry and the positivity of the outward component. Its observed
+norm is at most $B$ everywhere on the sphere.
+For fixed $p$ outside the sphere insert the pushforward of
+$\lambda^s\nu$ by $z\mapsto p+\lambda z$, where $\nu$ is one of the
+plane measures just obtained. For small $\lambda$ the supports are
+disjoint. The added field tends uniformly to zero on the sphere.
+At $p+\lambda z$ it equals $R_s\nu(z)$ exactly, while the old field
+tends to its value at $p$ uniformly for $z$ in compact sets.
+
+Each of these measures has a continuous field, since $s<m\le d-1$
+and the densities are bounded on smooth surfaces. Smoothing the sum by
+nonnegative smooth approximate identities of compact support gives
+admissible densities. The fields converge uniformly on compact sets and
+the supports lie in shrinking neighborhoods of the original supports.
+Pass first through this smoothing limit, then let $\lambda\downarrow0$,
+$p\to n$, and finally let the errors in the plane construction tend
+to zero. Since $An\perp A(P)$, the bound on the combined support
+tends at most to $\sqrt{1+B^2}$ and the observed length at
+$p+\lambda n$ tends to $B+D_0$. Thus $C_A(d,s)\ge
+(B+D_0)/\sqrt{1+B^2}$. Taking $B=1/D_0$ proves \eqref{boost}.
+
+\subsection{Limiting directions and traces on planes}
+For fixed $A,m,s$ in Theorem~\ref{planes} the optimal plane ratio
+is approached but is never attained when $M>0$. Indeed $\rho_m(s)>1$
+by \eqref{rho} (the logarithmic derivative of $\Gamma$ is strictly
+increasing). On the plane use \eqref{inplane}. Off the plane the
+first bound after \eqref{inplane} is strict for a nonzero output.
+Indeed $|D^{-1}F(x+hv)|$ tends to zero at infinity, whereas
+$D A_P^*u+tDv$ is nonzero almost everywhere unless identically zero.
+The field is continuous and decays at infinity.
+
+Take a sequence with $M=1$ and ratios tending to the plane constant.
+Translate each plane $P_j$ through zero and take observation points
+$x_j+h_j n_j$ approaching the optimal value, with $x_j\in P_j$,
+$h_j>0$ and $n_j$ a unit normal. Write $u_j$ for the direction of
+the observed vector. Take a subsequence with $P_j\to P$, $n_j\to n$,
+$u_j\to u$, using convergent orthonormal frames on the planes. The
+bounds following \eqref{inplane} are continuous in these parameters
+by the finite first moment of $V$, and hence are equalities in the
+limit. The singular values of $A|_P$ must be $a_1,\ldots,a_m$, since
+the integral in \eqref{a} decreases strictly in each denominator.
+Taking the trace of the compression of $A^*A$ shows that $P$ contains
+the right singular spaces below $a_m$ and lies in the sum of those
+at or below $a_m$. Indeed the weights of the squared singular values
+in this trace lie in $[0,1]$ and sum to $m$.
+
+Equality in the projection bound gives $|A^*u|=b$ and
+$A^*u\in\operatorname{span}(n,D\theta)$ for almost every $\theta$.
+For $m\ge2$ their intersection is the normal line. For $m=1$ we
+have $\delta<1$, and Lemma~\ref{scalar} is strict for $q\ne0$, so
+again $A^*u=\sigma b n$ with $\sigma\in\{-1,1\}$. Thus $|An|=b$
+and $u=\sigma An/b$. Since $A$ is injective, the unobserved
+fields at these points converge to $\sigma\Plane_A(d,m,s)n/b$.
+Positive densities force the plus sign since the component along
+$n_j$ is positive.
+
+There is also a unique limiting trace up to this sign. Write
+$D_j=(A_{P_j}^*A_{P_j})^{-1/2}$ and set
+\[
+ g_j(v)=D_j^{-1} F_j(x_j+h_jv),\qquad
+ Z_j(v)=D_jA_{P_j}^*u_j+(u_j\cdot An_j)D_jv ,
+\]
+where $F_j$ is the in-plane field. We have $|g_j|\le1$ and
+$Z_j\to \sigma b Dv$ in $L^1(p)$. The vanishing of
+$\int(|Z_j|-Z_j\cdot g_j)p\,dv$ in the limit gives
+\[
+ \int |Dv|\left|g_j(v)-\sigma\frac{Dv}{|Dv|}\right|^2p(v)\,dv
+ \longrightarrow0,
+\]
+using $|g-e|^2\le2(1-e\cdot g)$ for $|g|\le1=|e|$. Thus in these
+coordinates the unobserved fields approach
+$\sigma D^2v/|Dv|=\sigma\nabla|Dv|$ in the same weighted norm.
+
+\section{Limits of fields with a small support bound}\label{compact}
+
+Put $k=d-1$ and let $\eps_j\downarrow0$, $s_j=k-\eps_j$.
+Consider nonnegative continuous compactly supported densities
+$\mu_j$ with fields $F_j=R_{s_j}\mu_j$ satisfying
+\begin{equation}\label{norm}
+ \|F_j\|_\infty=1,\qquad
+ \sup_{\supp\mu_j}|F_j|\le L\eps_j
+\end{equation}
+for some fixed $L$. We write $\mu_j$ for the measures as well.
+All constants in Sections~\ref{compact}--\ref{deficit} may depend
+on $d,L$. We take $0<\eps_j<1/2$. No bound on the diameters of the
+supports is used. Under the rescaling $\mu'(E)=t^{-s_j}\mu_j(z+tE)$
+the field becomes $F_j(z+t\,\cdot)$ and \eqref{norm} is unchanged.
+
+The distributional identities
+\begin{equation}\label{div}
+ \operatorname{curl} F_j=0,\qquad
+ \operatorname{div} F_j(x)=\eps_j V_j(x),\qquad
+ V_j(x)=\int|x-z|^{-d+\eps_j}\,d\mu_j(z)
+\end{equation}
+follow by integrating the kernel away from the origin and letting the
+excluded radius tend to zero. Here curl zero means symmetry of the
+derivative matrix. Integration against a smooth cutoff equal to one
+on $B(x,2r)$, supported on $B(x,4r)$ with gradient bounded by $C/r$,
+gives
+\begin{equation}\label{growth}
+ \omega_d r^{\eps_j}\mu_j(B(x,r))\le C r^{d-1},
+ \qquad \mu_j(B(x,r))\le C r^{s_j}.
+\end{equation}
+The first estimate follows by integrating in the $r$-ball about each
+source point in $B(x,r)$.
+
+\subsection{Absence of isolated small masses in a large field}
+Write $\Sigma_j=\supp\mu_j$. We need a version of the collapse
+argument of Jaye and Nazarov \cite[Proposition 6.1]{JN} as used in
+\cite[Lemma 3.1]{IC}.
+\begin{lemma}\label{collapse}
+For all sufficiently large $j$ there are fixed $D>8$ and $\tau>0$
+with the following property. For $z\in\Sigma_j$ and $r>0$,
+if $\mu_j(B(z,Dr))\le\tau r^{s_j}$, then
+\[
+ \left|F_j(x)-\int_{B(z,3r)} K_{s_j}(x-v)\,d\mu_j(v)\right|<1/4
+       \qquad (x\in B(z,r)).
+\]
+Consequently, if $|F_j(x)|\ge1/2$ and $r=\dist(x,\Sigma_j)>0$,
+then $\mu_j(B(x,3Dr))\ge\tau r^{s_j}$.
+\end{lemma}
+\begin{proof}
+Rescale to $z=0$, $r=1$ and suppress $j$. Suppose that the exterior
+field on the left is a vector $v_0$ of length at least $1/4$ at some
+point of the unit ball. Its oscillation there is at most
+$C(\tau+D^{-1})$ by \eqref{growth} and
+$|\nabla K_s(w)|\le C |w|^{-s-1}$.
+For each $z'\in\Sigma\cap B(0,1/2)$ put
+$t_i=6^{-i-1}$, $B_i=B(z',3t_i)$ and $M_i=\mu(B_i)$.
+We claim $M_{i+1}\le6^{-2d}M_i$.
+
+Assume the claim for the preceding indices. Then
+$t_l^{-s}M_l\le C\tau 6^{-dl}$ for $l\le i$. On $B(z',t_i)$ the
+field from outside $B_i$ differs from $v_0$ by at most
+$C(\tau+D^{-1}+\sum_{l<i}t_l^{-s}M_l)$. Indeed the portion outside
+$B_0$ but in $B(0,3)$ costs $C\tau$, and the remaining annuli cost
+the displayed sum. Choose $D$ large and $\tau$ small so that the
+error is at most $1/16$, and take $L\eps_j<1/16$.
+Test in the direction $v_0/|v_0|$ with a cutoff in $B(z',t_i)$
+between zero and one, equal to one on $B_{i+1}$ and with Lipschitz
+constant at most $4/t_i$. By \eqref{norm} the interior field must
+cancel at least $M_{i+1}/8$ in this pairing. Antisymmetry gives
+\[
+ \frac18 M_{i+1}\le
+ \frac C{t_i}\iint_{B_i^2}|x-y|^{1-s}\,d\mu(x)d\mu(y)
+ \le C\big(t_i^{-s}M_i\big)^{1/d} M_i .
+\]
+For $s\ge1$ split the inner integral at $M_i^{1/s}$ and use
+\eqref{growth} inside, obtaining $C M_i^{1/s}$. For $s<1$ bound it by
+$C t_i^{1-s}M_i$. These bounds imply the displayed estimate when
+$t_i^{-s}M_i\le1$. Shrink $\tau$ to prove the claim. Covering
+$\Sigma\cap B(0,1/4)$ by $C6^{di}$ balls of radius $3t_i$ as
+above now gives $\mu(B(0,1/4))=0$, a contradiction. For the last
+assertion apply the first one at a nearest support point with radius
+$2r$. If the alleged lower bound fails, the omitted part at $x$
+has magnitude at most $\tau$.
+\end{proof}
+
+\subsection{The first-order term of the stress tensor}
+Set
+\[
+ T(F)=F\otimes F-\tfrac12|F|^2 I,\qquad
+ S_j(X)=\int_{\R^d} T(F_j):DX\,dx,
+ \qquad T:DX=\sum_{\alpha,\beta}T_{\alpha\beta}\partial_\beta X_\alpha.
+\]
+The following calculation keeps the term which vanishes for the
+reflectionless fields of \cite[Lemma 5.1]{IC}.
+
+\begin{lemma}\label{stress}
+For each $\gamma>0$ and smooth vector field $X$ with
+$\|X\|_\gamma:=\sup_x e^{\gamma|x|}(|X|+|DX|)<\infty$,
+\begin{equation}\label{smallstress}
+ |S_j(X)|\le C_\gamma\eps_j\|X\|_\gamma .
+\end{equation}
+Suppose, in coordinates $x=(y,h)\in\R^k\times\R$, $e=(0,1)$,
+that locally
+\[
+  \mu_j\rightharpoonup \frac2{\od}\HH^k|_{\{h=0\}},
+  \qquad F_j\longrightarrow \operatorname{sgn}(h)e
+               \quad\text{in }L^1,
+  \qquad \frac{F_j}{\eps_j}\,\mu_j
+       \rightharpoonup \frac2{\od}G(y)\,dy\,\delta_0(dh).
+\]
+Then $|G|\le L$ almost everywhere and for every compactly supported
+smooth $X$,
+\begin{equation}\label{source}
+ \lim_{j\to\infty}\frac{S_j(X)}{\eps_j}
+ =-\PV\int_{\R^d}\frac{X\cdot e}{h}\,dx
+       -2\int_{\R^k}X(y,0)\cdot G(y)\,dy .
+\end{equation}
+\end{lemma}
+\begin{proof}
+The bound on $G$ follows from \eqref{norm}. By \eqref{div},
+$\operatorname{div} T(F_j)=\eps_j F_j V_j$. To see this, smooth
+$F_j$, use the product rule and pass to the limit locally using
+the continuity of $F_j$ and local integrability of $V_j$.
+With surface measure on $\sph d$, put
+\[
+ A_j(r)=\iint_{\sph d} X(z+r\theta)\cdot F_j(z+r\theta)
+                           \,d\theta\,d\mu_j(z),
+ \qquad A_j(0)=\od\int X\cdot F_j\,d\mu_j .
+\]
+Here the outer integral runs over $z\in\R^d$. Polar coordinates give
+\begin{equation}\label{radsplit}
+ -\frac{S_j(X)}{\eps_j}
+   =\frac{A_j(0)}{\eps_j}
+     +\int_0^\infty r^{-1+\eps_j}
+        \left[A_j(r)-{\bf1}_{(0,1)}(r)A_j(0)\right]\,dr.
+\end{equation}
+For $r\ge R\ge1$ the integral is bounded in absolute value by
+$C_\gamma\|X\|_\gamma/R$ by integrating first in $z$ with
+$|x-z|\ge R$ and using \eqref{growth}.
+
+For $0<r<1$ we claim
+$|A_j(r)-A_j(0)|\le C_\gamma r\|X\|_\gamma$.
+Replacing $X(z+r\theta)$ by $X(z)$ costs this much. Denote the
+spherical average of $K_s(w+r\theta)$ by $K_s^r(w)$, $s=s_j$.
+It is odd and $|K_s^r(w)|\le |w|^{-s}$. Indeed the average is
+radial as a vector field. Its flux through the sphere of radius $|w|$
+is nonnegative and at most the unshifted flux, since the integral of
+$\eps_j|v|^{-d+\eps_j}$ over a ball of fixed radius is maximal for a
+centered ball. For $|w|>2r$ Taylor expansion also gives
+$|K_s^r(w)-K_s(w)|\le C r^2 |w|^{-s-2}$.
+By exchanging the two source points the remaining difference is
+\[
+ \frac{\od}{2}\iint (X(z)-X(z'))\cdot
+           (K_s^r-K_s)(z-z')\,d\mu_j(z)d\mu_j(z').
+\]
+The first factor is bounded by
+$C_\gamma\|X\|_\gamma |z-z'|(e^{-\gamma|z|}+e^{-\gamma|z'|})$,
+using the derivative for $|z-z'|<1$ and the function bound otherwise.
+The growth bound gives an integral $O(r)$ for the kernel majorants
+$|w|^{1-s}$ inside $2r$ and $r^2|w|^{-s-1}$ outside.
+This proves the claim. Together with $|A_j(0)|\le
+C_\gamma L\eps_j\|X\|_\gamma$ it proves \eqref{smallstress}.
+
+The first term on the right of \eqref{radsplit} converges to
+$2\int X(y,0)\cdot G(y)\,dy$. For the second term it suffices to pass
+to the limit on $t<r<1/t$, with error $O_X(t)$ from the rest.
+On this fixed annulus the subtracted term tends to zero. Use
+$x=z+r\theta$ and the two local convergences. The kernel is bounded
+on the annulus and its boundary has zero mass for the limiting plane
+measure for every $x$. After removing the upper radius the limit,
+up to $O_X(t)$, is the integral of
+$X(x)\cdot e\,\operatorname{sgn}(h)$ against
+\[
+ \frac{2}{\od}
+   \int_{|v|^2+h^2>t^2} (|v|^2+h^2)^{-d/2}\,dv,\qquad v\in\R^k .
+\]
+This even function is $1/|h|$ for $|h|\ge t$, by the beta integral,
+and $O(1/t)$ otherwise. Pair the two signs of $h$ and let $t\downarrow0$
+to get the principal value in \eqref{source}.
+\end{proof}
+
+\subsection{Compactness and a scalar identity}
+Pass to a subsequence with $\mu_j\rightharpoonup\mu$ locally and
+$F_j=\nabla u_j$, $u_j(0)=0$, $u_j\to u$ locally uniformly. Such a
+subsequence exists by \eqref{growth} and the Lipschitz bound. We have
+\[
+ \mu(B(x,r))\le Cr^k,\qquad \Delta u=\od\mu,\qquad
+ F_j\to F=\nabla u\ \text{in }L^2_{\rm loc},\qquad
+ \operatorname{div}T(F)=0 .
+\]
+In fact $\eps_j |w|^{-d+\eps_j}$ converges to $\od\delta_0$
+on bounded sets, and the tails in \eqref{div} cost $C\eps_j/R$ outside
+radius $R$ by \eqref{growth}. For the strong convergence integrate
+$|\nabla(u_j-u)|^2$ against a compactly supported nonnegative smooth
+cutoff by parts. The result tends to zero by uniform convergence on
+the support of the cutoff and locally bounded masses of the positive
+measures $\Delta u_j,\Delta u$. This integration by parts is justified
+by smooth approximation of the Lipschitz functions. The last identity
+follows from \eqref{smallstress}.
+
+On any open set disjoint from $\supp\mu$, $F$ is harmonic. If
+$|F|>1/2$ there, compact subsets eventually miss $\Sigma_j$.
+Indeed, suppose $z_j\in\Sigma_j$ tends to an interior point $z$.
+Choose $r>0$ with $\overline{B(z,2Dr)}$ in the open set.
+Lemma~\ref{collapse} bounds the exterior field by $1/4$ on $B(z_j,r)$
+for large $j$, while the field of $\mu_j|_{B(z_j,3r)}$ tends to zero
+in $L^1(B(z,r/2))$ by local integrability of the kernel and vanishing
+mass. This contradicts the limit. Conversely every point of
+$\supp\mu$ is approached by points of $\Sigma_j$. On balls uniformly
+separated from $\Sigma_j$ we have smooth convergence on smaller balls
+by \eqref{growth} and differentiation of the kernel. In particular
+\begin{equation}\label{lap}
+ |\nabla^p\Delta F_j(x)|\le C_p\eps_j
+        \dist(x,\Sigma_j)^{-2-p}\qquad(p=0,1,\ldots)
+\end{equation}
+there, by \eqref{div}.
+
+Fix a unit vector $e$ and write $x=(y,h)$ with $h=x\cdot e$.
+For a field $F$ with $|F|\le1$, let $F_T$ denote the part perpendicular
+to $e$, $F_e=F\cdot e$, and set
+\[
+ r=\tfrac12(1-|F|^2),\qquad g=r+|F_T|^2,\qquad
+ m=F_e F_T,\qquad N=F_T\otimes F_T+rI_k .
+\]
+We use subscripts $j$ for the corresponding quantities of $F_j$.
+In these coordinates $T(F)-T(e)$ has blocks $N,m,m^t,-g$.
+Consequently for $S(X)=\int T(F):DX$ and smooth compactly supported
+$\chi$,
+\begin{equation}\label{scalarstress}
+ \int \big(g\partial_{hh}\chi+N:D_y^2\chi\big)\,dx
+     =S(\nabla_y\chi)-S(e\partial_h\chi).
+\end{equation}
+Here horizontal vectors are extended by zero in the last coordinate.
+We will use
+\begin{equation}\label{g}
+ 0\le N\le g I_k,\quad |m|^2\le g,\quad
+ \tfrac12(1-|F_e|)\le g\le 2(1-|F_e|).
+\end{equation}
+
+\subsection{Rigidity at an exterior maximum}
+The next lemma is the attained-maximum argument in
+\cite[Section 6]{IC}, in a form using only the limiting equations.
+It is also a special case of the stronger Liouville theorem
+\cite[Theorem 3]{IL}. We include a proof to specify the dependence
+on the convergence of the supports.
+
+\begin{lemma}\label{rigid}
+Suppose that $\mu\ne0$ and $F(p)=e$ at some $p\notin\supp\mu$,
+$|e|=1$. Then for some $h_0<p\cdot e$,
+\[
+ F=\operatorname{sgn}(h-h_0)e,\qquad
+ \mu=\frac2{\od}\HH^k|_{\{h=h_0\}} .
+\]
+\end{lemma}
+\begin{proof}
+In the component $O$ of the complement of $\supp\mu$ containing $p$,
+the harmonic function $F\cdot e$ has maximum one, so $F=e$ throughout.
+Take $x\in O$, a nearest support point $z$, $\rho=|x-z|$ and
+$n=(x-z)/\rho$. For $0<t<\rho$, $x_t=z+tn$ has distance $t$
+from $\supp\mu$. For fixed $t$, $\dist(x_t,\Sigma_j)\to t$ and
+$F_j(x_t)\to e$ by the compactness facts above. Lemma~\ref{collapse}
+and passage to a closed ball give
+\begin{equation}\label{touch}
+ \mu(\overline{B(z,8Dt)})\ge c t^k .
+\end{equation}
+
+The measures $t^{-k}\mu(z+t\,\cdot)$ have nonzero subsequential
+limits as $t\downarrow0$, all supported on $n^\perp$. To see
+the support assertion, first note that
+\[
+ \left|\int_{t<|v-z|<\rho/2}
+       \frac{(v-z)\cdot n}{|v-z|^d}\,d\mu(v)\right|\le C
+       \qquad(0<t<\rho/8).
+\]
+Replace the two sharp boundaries by smooth radial cutoffs in annuli
+of comparable radii, at a bounded cost by growth. Use $\od\mu=\Delta u$
+and transfer the Laplacian to the kernel times the cutoffs.
+The kernel is harmonic away from zero. On each transition annulus
+of radius $a$ the Laplacian is $O(a^{-k-2})$ and
+$|u-u(z)|\le Ca$, giving the bound since $d=k+1$.
+The empty ball $B(x,\rho)$ implies
+$(v-z)\cdot n\le |v-z|^2/(2\rho)$ on the support. Thus the positive
+part is integrable near $z$, and so is the negative part. Rescaling
+the resulting absolute integral on $B(z,Rt)$ shows that every limit
+is carried by $n^\perp$. Nonvanishing follows from \eqref{touch}.
+
+The rescaled potentials $(u(z+t\,\cdot)-u(z))/t$ converge along a
+subsequence locally uniformly, with strong local $L^2$ convergence
+of their gradients by the same integration by parts as before.
+The limit has divergence-free stress, and is affine with gradient
+$e$ in the upper half-space $v\cdot n>0$ because the rescaled empty
+balls exhaust that side. On the other side it is harmonic with affine
+boundary values and is Lipschitz. Subtract the affine function and
+reflect oddly to obtain an entire Lipschitz harmonic function, hence
+an affine function. Write $e'$ for the lower gradient.
+The nonzero positive Laplacian gives $e-e'=a n$ with $a>0$.
+Stress conservation gives $T(e)n=T(e')n$. Its tangential component
+gives $a(e-(e\cdot n)n)=0$, and the normal component now gives
+$(e\cdot n)^2=(e'\cdot n)^2$. Thus $n=e$.
+
+Every $x\in O$ therefore has the unique nearest point
+$x-\dist(x,\supp\mu)e$. The distance function is differentiable there
+with gradient $e$ (compare distances to nearest points at $x$ and
+$x+v$, and use their convergence as $v\to0$). It equals $h-h_0$
+on $O$ for some $h_0$, so $\partial O\subset\{h=h_0\}$ and $O$
+is the entire upper half-space. To determine the lower field take
+$\phi(y)=\exp(-\sqrt{1+|y|^2})$. Then $\|D^2\phi\|\le C\phi$.
+With $\chi=\phi(y)\xi(h)$ in \eqref{scalarstress}, justified by
+cutoffs, the bounded function $q(h)=\int g(y,h)\phi(y)\,dy$
+satisfies $|q''|\le Cq$ with distributional second derivative in
+$L^\infty$. It vanishes for $h>h_0$ and consequently everywhere by
+uniqueness for this differential inequality. Thus $F=\pm e$ almost
+everywhere. The potential depends only on $h$ and is convex there.
+Its derivative must switch from $-1$ to $1$ at $h_0$, since this
+hyperplane is in the support. The lemma follows.
+\end{proof}
+
+\section{Control of the deficit across the limiting plane}\label{deficit}
+The maximum of $|F_j|$ is attained, since the field is continuous
+and tends to zero at infinity. For large $j$ every such maximum is
+off the support. By a rotation, translation and dilation assume
+\[
+ F_j(e)=e,\qquad \dist(e,\Sigma_j)=1.
+\]
+By Lemma~\ref{collapse} each limit measure is nonzero. The unit ball
+about $e$ is free of sources and $F(e)=e$. By Lemma~\ref{rigid}
+each limit is a plane measure. Its field has unit length everywhere
+off its supporting plane, so the compactness argument proves convergence
+of the supports locally, including convergence of distances. The plane
+is therefore $\{h=0\}$. In particular a nearest point $z_j$ to $e$
+satisfies $z_j\to0$. After extraction the source in
+Lemma~\ref{stress} converges as well by \eqref{norm} and \eqref{growth}.
+
+\subsection{An upper cone}
+Let $Y_j=(\log(1/\eps_j))^2$. For every fixed $M<\infty$ we have
+for sufficiently large $j$
+\begin{equation}\label{cone}
+ \dist((y,h),\Sigma_j)\ge h/2,\qquad
+ 1-F_j(y,h)\cdot e\le C_M\eps_j h^{C_M}
+ \quad (1\le h\le Y_j,\ |y|\le Mh).
+\end{equation}
+To prove this let $q_j=1-F_j\cdot e\ge0$. On a ball of radius
+$c t$ at distance at least $c t$ from $\Sigma_j$ we have
+$|\Delta q_j|\le C_c\eps_j/t^2$ by \eqref{lap}. The Harnack
+inequality on the half ball bounds the supremum by $C_c$ times
+the infimum plus $C_c\eps_j$. This version follows by subtracting
+the solution of the Poisson equation with zero boundary data,
+whose absolute value is $O_c(\eps_j)$.
+
+First, along the ray $te$ we claim the distance is at least
+$3t/4$ for $1\le t\le Y_j$. Otherwise stop at its first equality
+$t_j$ for a subsequence. The claim up to that point gives a chain
+of $O(1+\log t_j)$ overlapping half balls as just described,
+with radii a fixed small multiple of the height. Since $q_j(e)=0$,
+we get $q_j(t_j e)\le C\eps_j t_j^C=o(1)$.
+Rescale about zero by $t_j$. The distance at $e$ becomes $3/4$,
+so Lemma~\ref{collapse} gives a nonzero limit measure. Its field
+at $e$ is $e$ and Lemma~\ref{rigid} applies. The supporting plane
+contains zero because $z_j/t_j\to0$ and the supports converge locally.
+This contradicts the limiting distance $3/4$.
+
+Now rescale about zero by any $t_j\in[1,Y_j]$. The same Harnack
+chain gives $q_j(t_j e)=o(1)$. The rescaled distance at $e$ is
+between $3/4$ and $1+o(1)$, by using $z_j$ for the upper bound.
+Every subsequential limit is consequently the same plane through
+zero with the same field. The convergence of supports on compact
+sets proves the distance assertion in \eqref{cone}, by rescaling
+at any alleged failing height. Following the ray and then a horizontal
+segment costs $O_M(1+\log h)$ balls. Harnack gives the second assertion.
+
+\subsection{An exponential test}
+\begin{lemma}\label{integrable}
+On every compact set $K$,
+\[
+ \int_K g_j\,dx\le C_K\eps_j .
+\]
+\end{lemma}
+\begin{proof}
+Take $\phi(y)=\exp(-\sqrt{1+|y|^2})$, so
+$\|D^2\phi\|\le 2\phi$. Choose
+$\lambda>\sqrt{2k+1}$, put $c=1/(4\lambda)$ and take $H\ge2$ above $K$.
+Set $P(y)=H+c\sqrt{1+|y|^2}$. Let $\zeta$ be smooth, one on
+$(-\infty,0]$ and zero on $[1,\infty)$. Use
+\[
+ \chi(y,h)=\exp(\lambda h)\phi(y)\zeta(h-P(y))
+\]
+in \eqref{scalarstress}. The function and its first two derivatives
+decay exponentially in $|x|$, so \eqref{smallstress} bounds the right
+side by $C_H\eps_j$. In $h\le P(y)$ the integrand on the left is at
+least $g_j e^{\lambda h}\phi(y)$ by \eqref{g}. Its absolute value in
+the remaining strip $P(y)<h<P(y)+1$ is at most
+$C_H g_j e^{-3|y|/4}$. In that strip with $|y|\le Y_j$ one has
+$1\le h\le Y_j$ for large $j$ and $|y|\le h/c$.
+Thus \eqref{cone} and \eqref{g} give a strip integral $O_H(\eps_j)$
+there. On the rest use $g_j\le1$ and the exponential tail.
+Since the weight is bounded below on $K$, the lemma follows.
+\end{proof}
+
+\subsection{The equation with a surface source}
+By Lemma~\ref{integrable} and \eqref{g}, along a subsequence the
+quantities $r_j/\eps_j,g_j/\eps_j,N_j/\eps_j$ converge weakly as
+locally finite measures to $r,g,N$ and $m_j/\sqrt{\eps_j}$ converges
+weakly in $L^2_{\rm loc}$ to $m$. In particular
+$0\le r\le g$ and $0\le N\le g I_k$.
+
+\begin{proposition}\label{equation}
+The limits $r,g,N$ have locally integrable densities.
+There is a smooth harmonic vector field $w$ on $\R^k$ with
+$w(0)=0$, $\operatorname{div}w=0$ and $D_y w$ symmetric, such that
+\[
+ g=r+|w|^2,\qquad N=w\otimes w+rI_k,\qquad m=w .
+\]
+Writing $G=(G_T,G_e)$ as in Lemma~\ref{stress},
+the function $H=r+\log|h|\ge\log|h|$ satisfies
+\begin{align}
+ \int H\Delta\chi\,dx={}&-\int |D_y w|^2\chi\,dx
+      -2\int_{\R^k}G_T(y)\cdot\nabla_y\chi(y,0)\,dy \notag\\
+ &\hspace{8mm}+2\int_{\R^k}G_e(y)\partial_h\chi(y,0)\,dy
+                    \qquad(\chi\in C_c^\infty(\R^d)).
+ \label{H}
+\end{align}
+Here $|D_y w|$ is the Hilbert--Schmidt norm.
+\end{proposition}
+\begin{proof}
+On compact subsets of $h\ne0$ put $\sigma=\operatorname{sgn}(h)$
+and $b_j=\sigma F_j$. Then $b_j\to e$ smoothly.
+The nonnegative functions $Q_j=(1-b_j\cdot e)/\eps_j$ are locally
+bounded in $L^1$ by Lemma~\ref{integrable} and \eqref{g}.
+Their Laplacians are bounded locally with every derivative by
+\eqref{lap}, so interior estimates give smooth local convergence
+along a subsequence to $Q$. The same holds for
+$w_j=(b_j)_T/\sqrt{\eps_j}$ since $|w_j|^2\le2Q_j$.
+The limit $w$ has $\partial_h w=0$ on each side by
+$\partial_h(b_j)_T=-\eps_j\nabla_y Q_j$.
+Also $\operatorname{div}_y (b_j)_T
+=\sigma\eps_j V_j+\eps_j\partial_h Q_j=O(\eps_j)$ locally there
+by \eqref{growth}. This gives $\operatorname{div}_y w=0$ and curl
+zero gives symmetry of $D_y w$, hence harmonicity.
+From $F_j(e)=e$ we get $w(0)=0$ on the upper side. On both sides
+$r=Q-|w|^2/2$, and the formulas for $g,N,m$ follow.
+The two limits of $w$ agree. Indeed the horizontal components of
+the stress identity tested with $\chi$ give
+$\int m_j\partial_h\chi+N_j\nabla_y\chi\,dx=O_\chi(\eps_j)$.
+Divide by $\sqrt{\eps_j}$ to obtain $\partial_h m=0$ everywhere.
+
+Dividing \eqref{scalarstress} by $\eps_j$ and using \eqref{source}
+gives
+\begin{align}
+ \int\partial_{hh}\chi\,dg+\int D_y^2\chi:dN
+ &=-\int \log|h|\,\partial_{hh}\chi\,dx
+    -2\int G_T\cdot\nabla_y\chi(y,0)\,dy\notag\\
+ &\qquad +2\int G_e\partial_h\chi(y,0)\,dy . \label{limit}
+\end{align}
+To exclude concentration on the plane take $\chi=\phi(y)\xi(h)$
+with smooth compactly supported factors, $\phi\ge0$. Let $g_\phi$
+be the image of $\phi g$ under projection to $h$.
+Then
+\[
+ g_\phi+\left(\int\phi\,dy\right)\log|h|\,dh
+       +2\left(\int G_e\phi\,dy\right){\bf1}_{h>0}\,dh
+\]
+has distributional second derivative a locally finite measure.
+Indeed the step term cancels the derivative of the point mass in
+\eqref{limit}. This distribution has a continuous density, as is
+seen by taking two local primitives of a measure. In particular
+$g_\phi$ has no atom at zero, so $g,r,N$ have no mass on the plane.
+The asserted formulas hold globally. In \eqref{limit} the term
+$|w|^2\partial_{hh}\chi$ integrates to zero, and
+$\sum_{a,b}\partial_a\partial_b(w_aw_b)=|D_yw|^2$
+by symmetry and zero divergence. This proves \eqref{H}.
+\end{proof}
+
+\section{The tangential flux and sharp asymptotics}\label{flux}
+
+Here $L$ denotes any bound for the limiting field $U$ below. It may
+differ from the fixed bound in \eqref{norm}. Suppose that in the
+above coordinates the limiting source has the form
+\begin{equation}\label{factor}
+ G=B U,\qquad B=B^*\ge0,\quad \|B\|\le1,\quad
+ U\in L^\infty(\R^k;\R^d),\quad |U|\le L .
+\end{equation}
+For example take $B=I$, $U=G$. We view $\theta\in\sph k$ as
+$(\theta,0)$ in $\R^d$. Put
+\[
+ J_e(B)=\int_{\sph k}|B\theta|\,d\theta .
+\]
+The index $e$ indicates that the sphere lies in $e^\perp$.
+
+\begin{theorem}\label{fluxthm}
+Under \eqref{norm} and \eqref{factor}, in the normalization of
+Section~\ref{deficit}, we have
+\begin{equation}\label{fluxbound}
+  2 L J_e(B)\ge \od .
+\end{equation}
+Moreover $w=0$ in Proposition~\ref{equation}. In the equality case
+\begin{equation}\label{defect}
+ \int_{|y|>1}\left(L|B\widehat y|-
+                        U(y)\cdot B\widehat y\right)
+                           \frac{dy}{|y|^k}<\infty,
+ \qquad \widehat y=(y/|y|,0).
+\end{equation}
+Consequently, on each fixed annulus $0<c<|y|<C$,
+\[
+ U(Ry)\longrightarrow L\frac{B\widehat y}{|B\widehat y|}
+              \quad\text{in }L^2\qquad(R\to\infty),
+\]
+where the value on the null set $B\widehat y=0$ is immaterial.
+\end{theorem}
+\begin{proof}
+Take a smooth nonincreasing function $\eta$ on $[0,\infty)$ equal to
+one on $[0,1]$ and zero on $[2,\infty)$. For $R>2$ put
+\[
+ W_R(t)=\eta(t/R)-\eta(t),\qquad
+ \chi_R(x)=\frac1{\od}\int_{|x|}^\infty W_R(t)t^{1-d}\,dt .
+\]
+This test is nonnegative, constant near the origin and smooth.
+We have $\int_0^\infty W_R(t)\,dt/t=\log R$, as follows by
+differentiation in $R$ and evaluation at $R=1$.
+Let
+\[
+ \mathcal M_R H=\frac1{\od}\int_1^2(-\eta'(t))
+                        \int_{\sph d}H(Rt\omega)\,d\omega\,dt .
+\]
+The radial Laplacian gives
+$\int H\Delta\chi_R=\mathcal M_R H-\mathcal M_1 H$.
+At $h=0$ the normal derivative vanishes identically. Thus \eqref{H}
+gives the exact identity
+\begin{align}
+ \mathcal M_R H-\mathcal M_1 H+\int |D_yw|^2\chi_R\,dx
+ &=\frac2{\od}\int_0^\infty W_R(t)
+   \int_{\sph k}U(t\theta)\cdot B\theta\,d\theta\,\frac{dt}{t}.
+ \label{rad}
+\end{align}
+The power $t^{-1}$ on the right comes from $t^{k-1}t^{1-d}$.
+Since $H\ge\log|h|$ and $\log|\omega\cdot e|$ is integrable on
+$\sph d$, the first difference on the left is at least
+$\log R-O(1)$. The right side is at most
+$(2L J_e(B)/\od)\log R$. This proves \eqref{fluxbound}.
+
+The components of $D_yw$, extended constantly in $h$, are harmonic on
+$\R^d$. If any were nonzero, the subharmonic function $|D_yw|^2$
+would have mean bounded below by a positive constant on all large balls
+about zero. On $|x|\le R/2$ the test is at least $c_d R^{2-d}$ for
+large $R$, also for $d=2$. This would force growth of order at least
+$R^2$ in \eqref{rad}. Thus $w$ is constant, hence zero.
+
+In case of equality in \eqref{fluxbound}, subtract the right side of
+\eqref{rad} from $\log R$. The integral of the nonnegative difference
+with weight $W_R(t)/t$ is bounded independently of $R$. Since
+$W_R=1$ on $[2,R]$, this proves \eqref{defect}. Where $B\theta\ne0$,
+\[
+ |B\theta|\left|U-L\frac{B\theta}{|B\theta|}\right|^2
+       \le 2L\big(L|B\theta|-U\cdot B\theta\big).
+\]
+Use \eqref{defect} on the dilated annulus and then discard the part
+$|B\theta|<\delta$, whose relative measure tends to zero as
+$\delta\downarrow0$ since $J_e(B)>0$. This proves the convergence.
+\end{proof}
+
+\subsection{Uniformity in the observation}
+\begin{proof}[Proof of Theorem~\ref{linear}]
+The lower bound follows from \eqref{boost}. If the upper bound fails,
+there are $\eps_j\downarrow0$, $s_j=k-\eps_j$, a fixed $\xi>0$,
+maps $A_j$ and admissible positive measures $\mu_j$ such that
+\[
+ \sup_{\R^d}|A_j F_j|>
+  (1+\xi)\an_k(A_j)\rho_k(s_j)
+       \sup_{\Sigma_j}|A_j F_j|,\qquad F_j=R_{s_j}\mu_j .
+\]
+Normalize $\|F_j\|_\infty=1$. Rotate the input coordinates for both
+the fields and the maps as in Section~\ref{deficit}. Write $a_{i,j}$
+for the singular values, $a_j=a_{1,j}$ and $b_j=a_{d,j}$. Define
+\[
+ B_j=a_j(A_j^*A_j)^{-1/2},\qquad
+ \lambda_j=\frac{a_j}{b_j}\an_k(A_j)
+    =\frac1{\ok}\int_{\sph k}
+           \left(\sum_{i=1}^k\frac{a_j^2}{a_{i,j}^2}
+                          \theta_i^2\right)^{1/2}d\theta .
+\]
+We have $\|B_j\|=1$ and $c_k\le\lambda_j\le1$. After a subsequence
+$B_j\to B$ and $\lambda_j\to\lambda>0$.
+The integral $\ok\lambda_j$ is the maximum of $J_v(B_j)$ over unit
+normals $v$. Indeed the ordered eigenvalues of the compression of
+$B_j^2$ to a hyperplane, in decreasing order, are bounded by the first
+$k$ eigenvalues of $B_j^2$, and their span realizes equality. In
+particular $J_e(B)\le\ok\lambda$.
+
+On the support define $U_j=B_j^{-1} F_j/\eps_j$. Since
+$\sup|A_jF_j|\le b_j$ in the ambient space,
+\[
+ |U_j|=\frac{|A_j F_j|}{a_j\eps_j}
+ \le\frac1{(1+\xi)\lambda_j\,\eps_j\rho_k(s_j)}
+ \longrightarrow L_0:=\frac{\od}{2(1+\xi)\ok\lambda}
+\]
+where the limit refers to the upper bound. Thus \eqref{norm} holds
+with a fixed bound and the preceding normalization is legitimate
+for all large $j$. The vector measures $U_j\mu_j$ have a local weak
+limit along a subsequence, of the form $U(2/\od)\,dy\,\delta_0(dh)$
+with $|U|\le L_0$, by domination by the convergent positive measures.
+Multiplication by $B_j$ gives the source $G=BU$ in
+\eqref{source}. Apply \eqref{fluxbound} with the bound $L_0$ on
+the limit field (or use $L_0+\delta$ and let $\delta\downarrow0$).
+This gives
+\[
+ \od\le 2L_0 J_e(B)\le 2L_0\ok\lambda=\frac{\od}{1+\xi},
+\]
+a contradiction. No inverse of the limiting matrix was used.
+\end{proof}
+
+\subsection{The support field of an extremizing sequence}
+For clarity, consider $A=I$. If
+\[
+ \frac{\sup_{\R^d}|F_j|}{\sup_{\Sigma_j}|F_j|}
+       \sim\frac{2\ok}{\od\eps_j},
+\]
+normalize at a maximum as before. Every limiting plane source satisfies
+\[
+ \frac{F_j}{\eps_j}\,\mu_j \rightharpoonup
+       \frac2{\od}G(y)\,dy\,\delta_0(dh)
+ \quad\Longrightarrow\quad
+ G(R\,\cdot)\longrightarrow\frac{\od}{2\ok}\widehat y
+\]
+in $L^2$ on compact annuli as $R\to\infty$, by Theorem~\ref{fluxthm}
+with $B=I$ and the limiting bound. The order of limits here matters.
+The statement describes the source obtained at the scale of the
+exterior maximum, followed by dilation on the limiting plane.
+It does not assert a single radial profile on the whole original
+support.
+
+\section{Compactness at order one in varying dimensions}\label{onecompact}
+
+We use the weak field formulation and the triangle matrix of
+\cite[Sections 2, 3 and 8]{N}. We first prove compactness around
+any ball with a fixed positive normalized mass, allowing the dimension
+to vary. We then compare densities across arbitrarily many scales.
+A weak field need not have a fixed small representative across all
+these scales. A cancellation in Section~\ref{shells} will remove
+the drift of the local constants.
+
+For a nonnegative Borel measure of finite $\Lambda_s$, a weak field
+is $f\in L^1_{\rm loc}(\mu;\R^d)$ satisfying
+\begin{equation}\label{weak}
+ \int \psi f\,d\mu=\frac12\iint
+   (\psi(y)-\psi(z))K_s(y-z)\,d\mu(y)d\mu(z)
+\end{equation}
+for each compactly supported Lipschitz function $\psi$ with
+$\int\psi\,d\mu=0$. In the tail both variables are first restricted
+to a common ball of radius tending to infinity. The zero mean permits
+subtraction of $K_s(-z)$ in the far integral with $y\in\supp\psi$,
+and similarly with $y,z$ interchanged. This definition determines
+$f$ up to a constant. With
+\begin{equation}\label{oscdef}
+ \mathcal A_s(\mu)=\sup_{p,t}t^{-s}\inf_{b\in\R^d}
+                        \int_{B(p,t)}|f-b|\,d\mu
+\end{equation}
+write $W_*(d,s)$ for the optimal constant in
+$\Lambda_s^2\le W_*(d,s)\mathcal A_s$. The supremum is over all
+balls. The denominator in \eqref{oscdef} depends on the radius alone.
+Theorem 1.4 of \cite{N} gives $W_*(d,s)=O((1-s)^{-1})$.
+
+\begin{theorem}\label{osc}
+Uniformly over $d\ge2$ we have
+\[
+   (1-s)W_*(d,s)\longrightarrow\frac4{\pi^2}\qquad(s\uparrow1).
+\]
+The upper bound allows unbounded support and assumes only finite
+growth and the weak identity \eqref{weak}.
+\end{theorem}
+
+For any chosen representative $f$, there is also a natural normalization
+of the truncated fields, including on the support. Fix a compactly
+supported Lipschitz test $\psi$ of $\mu$-integral one for $\mu\ne0$.
+For $x\in\R^d$, $\lambda>0$ set
+\begin{align}
+ F_f^\lambda(x)&=\int\psi f\,d\mu
+ +\lim_{T\to\infty}\left(\int_{\substack{|y|<T\\|x-y|>\lambda}}
+                       K_s(x-y)\,d\mu(y)-I_T(\psi)\right), \label{trunc}\\
+ I_T(\psi)&=\frac12\iint_{|y|,|z|<T}
+    (\psi(y)-\psi(z))K_s(y-z)\,d\mu(y)d\mu(z).\notag
+\end{align}
+The limit exists by subtraction of the kernels at infinity and is
+independent of the test by \eqref{weak}. The same cancellation makes
+the choice of center for the common outer truncation immaterial.
+For compact support and the representative satisfying \eqref{weak}
+on all tests this is the usual truncation. We also allow
+$\lambda=0$ off the support.
+
+The sharp truncation bound depends on two geometric parameters.
+For $\lambda>0$, $0\le q\le1$, put
+\[
+ \mathcal T_{\lambda,q} f(x)=
+ \begin{cases}
+ F_f^\lambda(x),&q=0,\\
+ F_f^\lambda(x)-F_f^{\lambda/q}(x),&q>0 .
+ \end{cases}
+\]
+For $q>0$ this is the ordinary integral over
+$\lambda<|x-y|\le\lambda/q$, independent of the representative.
+Let $C_N^{\rm tr}(d,s;\tau,q)$ be the optimal constant in
+\begin{equation}\label{restriction}
+ N(\mathcal T_{\lambda,q} f(x))\le C_N^{\rm tr}(d,s;\tau,q)
+       \|N(f)\|_{L^\infty(\mu)},\qquad
+ \min\big(1,\dist(x,\supp\mu)/\lambda\big)\le\tau
+\end{equation}
+over nonzero measures of finite growth with a bounded weak field,
+allowing every bounded representative. Thus $\tau=1$ allows all
+centers, and $\tau=0$ requires a center on the support.
+
+For $r\ge0$ set $g(r)=2\arcsin(\min(1,r))/\pi$. For the next
+statement put $F_f^0=0$ on the support, retaining the untruncated
+field off it.
+
+\begin{theorem}\label{truncsharp}
+Uniformly over $d\ge2$, all norms $N$ and $0\le\tau,q\le1$,
+\[
+ (1-s)\frac{C_N^{\rm tr}(d,s;\tau,q)}{\kappa_\perp(N)}
+  =\frac4{\pi^2}\big(\arcsin\tau-\arcsin(q\tau)\big)+o(1)
+                       \qquad(s\uparrow1).
+\]
+The same formula holds using only nonnegative continuous densities
+of compact support and their ordinary fields. Moreover, uniformly
+in $d,N$ and the weak field, with $D(x)=\dist(x,\supp\mu)$,
+\begin{equation}\label{profile}
+ \sup_{x\in\R^d,\ \lambda>0}
+ N\big(F_f^\lambda(x)-g(D(x)/\lambda)F_f^0(x)\big)
+   \le o(1)\frac{\kappa_\perp(N)}{1-s}\|N(f)\|_{L^\infty(\mu)} .
+\end{equation}
+\end{theorem}
+
+In particular, the leading coefficient for unrestricted annuli is
+$4\arccos(q)/\pi^2$ after division by $\kappa_\perp(N)$. On the
+support every truncation has zero leading coefficient. The error
+in the theorem is absolute, including when the right side vanishes.
+For $\tau=1$, $q=0$, letting $\lambda\downarrow0$ gives the upper
+bound in Theorem~\ref{orderone} for continuous ambient densities.
+
+Consider sequences with $s=1-\delta\uparrow1$, $s\ge1/2$,
+$\Lambda_s(\mu)\le1$ and $\mathcal A_s(\mu)=O(\delta)$.
+We often suppress the index. We may adjoin a perpendicular unit
+vector $n$ and extend horizontal vectors by a zero last coordinate.
+For continuous ambient densities of compact support we take
+$F=R_s\mu$ and $M=\sup_{\supp\mu}|F|$. Here $f=F|_{\supp\mu}$
+is a weak field with $\mathcal A_s\le M\Lambda_s$.
+
+\begin{lemma}\label{linecompact}
+Suppose $\mu(B(0,1))\ge m_0>0$. After passing to a subsequence and
+choosing orthonormal coordinates in each space, the measures converge
+locally to $c\,\HH^1$ on an affine line $L$, with $0<c\le1/2$.
+The spaces can be identified with coordinate subspaces of $\ell^2$,
+and local convergence means convergence against bounded Lipschitz
+functions of bounded support. In fact the mass in bounded balls
+concentrates in arbitrarily thin tubes about $L$.
+
+Choose representatives with $\int_{B(0,1)} |f|\,d\mu=O(\delta)$.
+At the additional perpendicular unit vector $n$, the exterior
+fields defined by \eqref{trunc} with zero inner cutoff in the
+augmented space converge in norm to
+\begin{equation}\label{linefield}
+ \pi c\,\frac{n-\pi_L n}{|n-\pi_L n|},
+\end{equation}
+where $\pi_L$ denotes orthogonal projection.
+\end{lemma}
+
+\subsection{The localized matrix}
+For vectors let $u\odot v=(uv^t+vu^t)/2$. Define
+\[
+ \KK_s(x,y,z)=\sum_{\rm cyc} K_s(x-y)\odot K_s(x-z),\qquad
+ B_\nu(x)=\iint\KK_s(x,y,z)\,d\nu(y)d\nu(z).
+\]
+For distinct points this matrix kernel is positive semidefinite for
+$0<s\le1$. At $s=1$ it equals one quarter of the squared reciprocal
+circumradius times projection onto the direction plane of the triangle,
+with value zero for collinear triples. Indeed if
+$u=x-y,v=x-z$ have lengths $a,b$ and $l=|u-v|$, multiplication by
+$(abl)^{s+1}$ gives the matrix
+\[
+ b^{s+1}u^{\otimes2}+a^{s+1}v^{\otimes2}
+    +(l^{s+1}-a^{s+1}-b^{s+1})u\odot v .
+\]
+The triangle inequalities continue to hold for the three numbers $a^{(1+s)/2},b^{(1+s)/2},l^{(1+s)/2}$. Thus the binary coefficient matrix is
+positive semidefinite. At $s=1$ the expression is the squared parallelogram area times the
+projection. These formulas also show that the two in-plane eigenvalues
+are bounded below on compact sets of nondegenerate side lengths for $s$
+close to one, independently of the dimension.
+
+Take a smooth radial nonincreasing cutoff $\chi$, with the same
+profile in every dimension, one on the unit ball and zero outside
+the ball of radius two. Put $\chi_R(y)=\chi(y/R)$ and $\nu_R=\chi_R\mu$.
+Choose a representative $f$ with
+$\int_{B(0,1)}|f|\,d\mu=O(\delta)$, using the original field when
+$M=O(\delta)$. By \eqref{oscdef}, for $R\ge1$ we have
+\begin{equation}\label{crude}
+ \int_{B(0,2R)}|f|\,d\mu\le C_{m_0}\delta R^{2s}.
+\end{equation}
+Indeed a minimizing constant on this ball has size $O_{m_0}(\delta R^s)$
+by restricting to the unit ball.
+
+For a compactly supported Lipschitz test $\psi$ of arbitrary mean,
+subtract from the truncated right side of \eqref{weak} the quantity
+\[
+ \left(\int\psi\,d\mu\right)
+ \int_{|z|<T}(1-\chi_R(z))K_s(-z)\,d\mu(z)
+\]
+before taking the limit $T\to\infty$. The limit exists by the kernel
+difference estimate in the tail. It agrees with the pairing against
+$f$ on mean-zero tests, so is represented by $f-T_R$ for a constant
+vector $T_R$. The localized field, valid on all tests against $\nu_R$,
+is
+\begin{align*}
+ H_R(y)&=\chi_R(y)(f(y)-T_R)+G_R(y),\\
+ G_R(y)&=\int\big[(\chi_R(z)-\chi_R(y))K_s(y-z)
+                        +\chi_R(y)(1-\chi_R(z))K_s(-z)\big]\,d\mu(z).
+\end{align*}
+This follows by inserting $\psi\chi_R^2$ in the subtracted pairing
+and expanding, as in \cite[Section 3]{N}. On $|y|\le 2R$,
+\begin{equation}\label{comm}
+ |G_R(y)|\le C\min(1,|y|/R).
+\end{equation}
+For $|y|\le R/2$ and also for the part $|z|>4R$ in general, use
+$|K_s(-z)-K_s(y-z)|\le C|y||z|^{-s-1}$ and growth.
+In the remaining bounded region the first term is bounded by
+$C R^{-1}|y-z|^{1-s}$ and the second by $R^{-s}$.
+
+For $x$ of positive height put
+\begin{align*}
+ V_R(x)&=R_s\nu_R(x)+T_R,\qquad
+ w_R=\int K_s(x-y)(1-\chi_R(y))\,d\nu_R(y),\\
+ L_R&=-2\int K_s(x-y)\odot G_R(y)\,d\nu_R(y),\\
+ J_R&=\int K_s(x-y)\odot f(y)\,\chi_R(y)^2\,d\mu(y).
+\end{align*}
+Expanding the three vertices and using the localized field gives
+\begin{equation}\label{comp}
+ B_{\nu_R}(x)= V_R(x)^{\otimes2}
+       -(T_R+w_R)^{\otimes2}+w_R^{\otimes2}+L_R-2J_R .
+\end{equation}
+Indeed the two vertices on the support together contribute
+$-2\int K_s(x-y)\odot H_R(y)\,d\nu_R(y)$ by testing the weak
+identity with the components of $K_s(x-y)$ on the compact support.
+For $S>R>2|x|$, by subtraction,
+\[
+ V_S(x)-V_R(x)=
+ \int(\chi_S-\chi_R)(y)\big[K_s(x-y)-K_s(-y)\big]\,d\mu(y).
+\]
+Consequently there is a limit $V_\infty(x)$ with
+$|V_R(x)-V_\infty(x)|\le C |x|/R$. It equals $F(x)$ when we use
+the actual field for an ambient continuous compactly supported density.
+
+Take $x=n$ and abbreviate $V_R=V_R(n)$, $V_\infty=V_\infty(n)$.
+For $R\ge2$ let $m_R=R^{-s}\mu(B(0,2R))$. With $\|\cdot\|_*$ the
+sum of singular values, we have
+\begin{equation}\label{size}
+ |w_R|\le C m_R,\qquad
+ \|L_R\|_*\le C m_R,\qquad
+ \|J_R\|_*\le C_{m_0}\delta R^{2s}.
+\end{equation}
+Use \eqref{comm}, $|n-y|^{-s}\min(1,|y|/R)\le C R^{-s}$
+and \eqref{crude}. Also $|V_\infty|\le C_{m_0}$. Indeed
+$|T_1|\le C_{m_0}$ by integrating $H_1$ against $\nu_1$, using
+antisymmetry, \eqref{crude} and $\int\chi^2\,d\mu\ge m_0$.
+The local field at $n$ and the change in the exterior kernel from
+zero to $n$ are bounded by growth. Since $T_R$ is horizontal,
+$V_\infty\cdot n\ge c m_0$ by the contribution of the unit ball.
+
+For $2\le R\le\delta^{-1/4}$ and small $\delta$ we claim
+
+\begin{equation}\label{persistence}
+  m_R\ge c(m_0)>0,\qquad \tr B_{\nu_R}(n)\le C_{m_0}.
+\end{equation}
+The trace estimate follows immediately by dropping the negative
+square in \eqref{comp}. Project away from $V_R$, choosing any
+unit direction if it is zero. In the unit ball a positive amount
+of pair mass has separation bounded below in terms of $m_0$, by
+growth. For such pairs the triangles with third vertex $n$ range
+over a compact set of nondegenerate side lengths. The projected trace
+is therefore bounded below by a positive constant. Its upper bound
+from \eqref{comp} and \eqref{size} is $C m_R+O(\sqrt\delta)$.
+This proves \eqref{persistence}.
+
+\subsection{Reduction to a line}
+By positivity and \eqref{persistence} we can choose
+$R\to\infty$ and $D\to\infty$ with $R/D\to\infty$,
+$DR\le\delta^{-1/4}$, so that
+\[
+ \iint_{R/D<|y|,|z|<DR}\tr\KK_s(n,y,z)\,d\mu(y)d\mu(z)\to0.
+\]
+To see this, for any integer $N$ fit $N$ disjoint annuli of
+radius ratio $N^2$ between $N$ and $\delta^{-1/4}$. Their sum is
+bounded by the trace at radius $\delta^{-1/4}$. Choose the least
+integral and let $N$ increase slowly. Write $\lambda=R^{-s}\mu(R\,\cdot)$.
+For some unit vector $v$ in the original space we then have
+\begin{equation}\label{thin}
+ \int_{|u|\le B}|P_v u|^2\,d\lambda(u)\to0
+                  \quad\text{for each fixed }B,\qquad P_v=I-vv^t .
+\end{equation}
+Indeed $\lambda(B(0,1))$ stays bounded below by \eqref{persistence}
+applied at $R/2$. Choose $b_0>0$ so that the annulus
+$b_0<|u|<1$ retains positive mass. On each fixed annulus
+$b_1<|u|,|w|<B$ the mass of pairs making an angle with sine at least
+$\eta>0$ tends to zero. Such triangles with vertex $n/R$ have bounded
+side lengths and area bounded below, so the kernel trace has a
+positive lower bound after scaling. Average over the first vector in
+$b_0<|u|<1$ and choose $v=u/|u|$, taking $B$ to infinity and
+$b_1,\eta$ to zero slowly. Inside $b_1$ use growth. This gives
+\eqref{thin}.
+
+For this choice of $R,v$,
+\begin{equation}\label{rankerr}
+ |P_v w_R|\to0,\qquad
+ \|P_v L_R P_v\|_*\to0 .
+\end{equation}
+For $w_R$ rescale to $1\le|u|\le2$ and use \eqref{thin}.
+For $L_R$ the projected kernel $P_v K_s(n/R-u)$ tends to zero
+in $L^1(\lambda)$ on each $b_1<|u|\le2$. Inside $b_1$ use
+$|n/R-u|^{-s}|u|\le C$ and \eqref{comm}. The same conclusions hold
+for each fixed $x$ at positive height in place of $n$, because
+$|u|/|x/R-u|$ stays bounded in terms of $x$ and its height.
+
+Let $Q$ project away from $\operatorname{span}(v,V_\infty)$.
+Equations~\eqref{comp}--\eqref{rankerr} and the bound on $V_R-V_\infty$
+give $\tr(QB_{\nu_R}(n))\to0$. On any bounded ball, pairing each $y$
+there with points $z$ in the unit ball separated by a fixed small
+distance costs a uniformly positive amount of pair mass for each $y$.
+More precisely $\mu(B(0,1)\setminus B(y,\eta))\ge m_0/2$ for a
+sufficiently small $\eta$, and the projected trace of each kernel on
+these pairs is at least $c_{B,\eta}|Q(n-y)|^2$ by the in-plane
+eigenvalue bound. Hence
+\[
+ \int_{|y|\le B}|Q(n-y)|^2\,d\mu(y)\to0
+                   \qquad\text{for each fixed }B .
+\]
+Since $V_\infty\cdot n\ge c m_0$ and $|V_\infty|\le C_{m_0}$, intersecting
+the affine plane $n+\operatorname{span}(v,V_\infty)$ with the original
+space gives a line $p+\R v$, with
+$p=-\Pi_{v^\perp\cap n^\perp}V_\infty/(V_\infty\cdot n)$ of bounded length.
+Here $\Pi_{v^\perp\cap n^\perp}$ denotes orthogonal projection onto
+that intersection. For horizontal $y$ the distance to the line is at
+most $C_{m_0}|Q(n-y)|$, by moving a closest point in the affine plane
+to height zero along $V_\infty$. Choose coordinates with $v,n$ fixed
+and $p$ in a fixed third coordinate direction, and take $p$ convergent.
+The mass consequently concentrates in tubes about the limiting line,
+also denoted $L=p+\R v$.
+
+Project onto the line after a compact radial cutoff and use weak
+compactness on bounded intervals and a diagonal sequence. The tube
+estimate transfers convergence to all bounded Lipschitz tests of
+bounded support in the ambient space. The error from projection on
+each bounded ball tends to zero by Cauchy--Schwarz. We obtain a
+nonzero measure $\lambda_0$ on $L$, with linear growth constant
+at most one by approximation of open balls from below. The same
+argument gives local convergence for pairs of points. No compactness
+of high-dimensional balls is needed.
+
+\subsection{Identification of the line density and exterior field}
+First pass to the limit in \eqref{weak} on mean-zero tests.
+On bounded sets the contribution from $|y-z|<\eta$ is
+$O_\psi(\eta)$ by growth, uniformly when the supports and Lipschitz
+bounds of the tests are fixed. Off this diagonal, with smooth
+cutoffs, the integrands have bounded Lipschitz norms independently
+of dimension. Their vector integrals converge in norm by projection
+onto the line, since the error is bounded by a constant times the
+integral of the distances to $L$ on the bounded region. If
+$\int\psi\,d\mu=0$, the tail $|z|>B$ paired with $y$ in the support
+of the test costs $O_\psi(1/B)$ after subtracting $K_s(-z)$.
+The same holds with the variables exchanged. A fixed mean-zero
+test for $\lambda_0$ can be extended from the line by projection
+and a radial cutoff, and adjusted to have zero $\mu$-mean by subtracting
+a vanishing multiple of a fixed cutoff of positive limiting integral.
+Since the chosen $f$ tends to zero in $L^1(\mu)$ on every fixed ball by \eqref{crude}, this proves the reflectionless identity for $\lambda_0$
+at order one. We include a short proof of the classification on
+a line to specify the hypotheses on the singular integral.
+Identify the line with $\R$ and use the zero weak representative,
+as in \cite[Theorem 1.5]{N}. Translate so a unit ball has positive
+mass. The localized formula above at $s=1$ gives
+$H_R=-\chi_R T_R+G_R$ with $T_R$ real and
+$|T_R|=O(1+\log R)$ by summing the cutoff differences on dyadic
+annuli. For $\operatorname{Im}z>0$ write
+$h(t)=(t-z)^{-1}$ and
+$C_R(z)=\int h(t)\chi_R(t)\,d\lambda_0(t)$.
+Test the localized weak field with $h^2$ on the compact support.
+The divided difference of $h^2$ gives
+\[
+ -C_R'(z) C_R(z)=-T_R\int h^2\chi_R^2\,d\lambda_0
+                    +\int h^2G_R\chi_R\,d\lambda_0 .
+\]
+By \eqref{comm} the last integral is $O_z((1+\log R)/R)$, and
+$\int h^2(\chi_R-\chi_R^2)\,d\lambda_0=O_z(1/R)$ by growth.
+Hence $C_R'(z)(C_R(z)-T_R)\to0$. Since $\operatorname{Im}C_R(z)$
+has a positive lower bound, $\int (t-z)^{-2}\,d\lambda_0(t)=0$.
+The Poisson integral of $\lambda_0$ therefore has both first
+derivatives zero. By taking its boundary values against smooth
+compactly supported tests we get $\lambda_0=c\,\HH^1|_L$,
+$0<c\le1/2$ by growth. The boundary passage follows from the
+approximate identity on compact sets and the quadratic tail decay
+of the Poisson kernel.
+
+For $x=n$ take $\psi$ of integral one, obtained by normalizing
+a fixed nonnegative Lipschitz cutoff of positive limiting integral.
+By the defining subtraction for $T_R$, the limit $V_\infty(n)$
+equals the field in \eqref{trunc} with zero inner cutoff.
+In the tail
+the difference of kernels is $K_s(x-z)-K_s(y-z)$, again giving
+$O_x(1/B)$ with the cutoff fixed. On bounded sets passage to the limit
+is justified as above, using the assumed separation at $x$. The
+integral of $\psi f$ tends to zero by \eqref{crude}. On the limiting line,
+symmetric integration gives zero field on the line itself and the
+ordinary symmetric limit off it equals \eqref{linefield}. The odd
+part cancels and the normal integral at distance $a>0$ is
+$c\int_{\R} a/(a^2+t^2)\,dt=\pi c$. This proves the field assertion.
+
+This completes the proof of Lemma~\ref{linecompact}.
+
+\section{Sharp dimension-free bounds below order one}\label{shells}
+We keep $\Lambda_s\le1$, $\mathcal A_s=O(\delta)$,
+$s=1-\delta\uparrow1$ and the notation of Section~\ref{onecompact}.
+Let $P$ now denote an orthogonal projection onto any nonzero subspace
+of the horizontal space. It may vary along the sequence. Put
+\[
+ \tr_P S=\tr(PSP),\qquad
+ D_P(t)=\frac1{2t^s}\int_{|y|<t}\frac{|Py|}{|y|}\,d\mu(y).
+\]
+For the full horizontal projection write $D=D_P$. Then
+$D_P\le D\le1/2$. Assume that in the unit scale limit of
+Lemma~\ref{linecompact} the line passes through zero and
+$D_P(1)\to u_*>0$. If $v$ is its unit direction and $c$ its
+density, then $D_P(1)=c|Pv|+o(1)$. Indeed the integrand is uniformly
+Lipschitz outside any small ball, whose mass is small by growth.
+This observation applies also after rescaling, and we can always
+pass to a subsequence on which $|Pv|$ converges.
+
+\begin{proposition}\label{crossing}
+Under these assumptions,
+\begin{enumerate}
+\item for the full horizontal projection,
+$\displaystyle\liminf\mathcal A_s/\delta\ge\pi^2 u_*^2$,
+\item if $|f|\le C\delta$ almost everywhere for a representative of
+the weak field, then for any such projection
+$\displaystyle\liminf\|P f\|_{L^\infty(\mu)}/\delta
+       \ge\pi^2 u_*/2$.
+\end{enumerate}
+\end{proposition}
+
+We give the details of the comparison. Suppose one conclusion fails
+and take a subsequence on which its left side tends to $L$ strictly
+below the stated bound. In the first case choose $0<u_0<u_*$
+with $L<\pi^2u_0^2$ and fix a small $\eta>0$ with
+$e^\eta L<\pi^2u_0^2$. In the second case take $2L/\pi^2<u_0<u_*$.
+Use the bounded representative in the second case, and the choice
+of Section~\ref{onecompact} in the first.
+
+Stop at the first $R>1$ with $D_P(R)\le u_0$, or at
+$\exp(\delta^{-2})$ if this comes first. Indeed $D_P(t)$ is left
+continuous with no downward jumps, so in the first alternative
+$D_P(R)=u_0$. The centered line limit gives $D_P(t)\to u_*$
+uniformly on compact subintervals of $[1,\infty)$ by monotonicity
+of the numerator and continuity of its limit. Hence $R\to\infty$.
+For every sequence of scales $1\le t\le R$, rescale by
+$t^{-s}\mu(t\,\cdot)$. The hypotheses on growth and oscillation are
+invariant, with $f(t\,\cdot)$ a weak field. Every subsequence has
+a further subsequence with a centered line limit. For bounded scales
+this was assumed. For $t\to\infty$ use Lemma~\ref{linecompact} and
+$D(at)\ge u_0$ for every fixed $0<a\le1$ eventually. The limiting
+line thus meets every closed ball about zero. In particular if the
+scaled line has density $c$ and direction $v$, then along that
+subsequence $D_P(t)=c|Pv|+o(1)$. Scale-dependent statements below
+hold uniformly by this subsequence argument.
+
+\subsection{The two boundary terms}
+Take $x=n$. For each fixed $B>0$ we have
+\begin{equation}\label{inner}
+ \lim\iint_{|y|,|z|<B}\tr_P\KK_s(n,y,z)\,d\mu(y)d\mu(z)
+       =u_*^2\left(\int_{-B}^B\frac{dt}{1+t^2}\right)^2 .
+\end{equation}
+Indeed, for $y=tv,z=av$ on the line, the projected order-one trace
+is $|Pv|^2/((1+t^2)(1+a^2))$. For nearby pairs in the ball the
+symmetrized terms at $y,z$ are bounded by $C_B|y-z|^{1-s}$, so the
+diagonal causes no loss. The spherical boundaries have zero limiting
+mass.
+
+At the outer radius and also along any $t\to\infty$ with $t\le R$,
+\begin{equation}\label{outer}
+ \tr_P L_t=\pi^2 D_P(t)^2+o(1),\qquad |w_t|=o(1),\qquad
+ \frac{1}{t^s}\left|\int G_t\,d\nu_t\right|=o(1).
+\end{equation}
+For the last two limits rescale to a centered line and use oddness.
+For detail, in the coordinates scaled by $t$, the source becomes
+$\lambda=t^{-s}\mu(t\,\cdot)$ and the observation is at $n/t$.
+In $\tr_P L_t$ the part $|u|<a$ costs $O(a^s)$ by \eqref{comm}.
+For $a\le|u|\le2$, truncate the inner integral defining $G_1(u)$
+at $|z|\le B$ and $|u-z|\ge\gamma$. This costs
+$O_a(B^{-1}+\gamma^s)$ by growth and cutoff cancellation. The remaining
+integral passes to the line by Lemma~\ref{linecompact}, with the same
+argument for $\int G_t\,d\nu_t$. The error from projection to the
+line tends to zero uniformly in $P$ since $\|P\|\le1$.
+On the line the tail constant vanishes by oddness and the uncut
+field vanishes in the symmetric sense. Consequently $G_1(rv)$ in
+the limit is $cv\,\PV\int_{\R}\chi(zv)/(r-z)\,dz$. Writing
+$\phi(r)=\chi(rv)$, the expression for the trace is
+\[
+ 2c^2|Pv|^2\int_{\R} \frac{\phi(r)}{r}
+            \left(\PV\int_{\R}\frac{\phi(z)}{r-z}\,dz\right)dr
+     =\pi^2 c^2|Pv|^2 .
+\]
+For the last equality take $a>0$ and put
+$Z_a=\int\phi(t)/(t-ia)\,dt$. Then $Z_a\to i\pi$ by evenness
+and $\phi(0)=1$. Taking a divided difference after symmetrically
+omitting $|t-u|<\gamma$ and then letting $\gamma\downarrow0$ gives
+\[
+ Z_a^2=-2\int_{\R}\frac{\phi(t)}{t-ia}
+            \left(\PV\int_{\R}\frac{\phi(u)}{t-u}\,du\right)dt .
+\]
+The inner transform is smooth and odd, as seen by pairing equal
+displacements and differentiating under the integral. Thus we may
+let $a\downarrow0$ by dominated convergence, proving the identity.
+
+\subsection{The drift of the local constants}
+In the first case of Proposition~\ref{crossing} choose a vector
+$b(t)$ for $1\le t\le R$ with
+\begin{equation}\label{med}
+ \int_{|y|<t}|f-b(t)|\,d\mu(y)\le
+ e^\eta \mathcal A_s t^s,\qquad
+ \left|\frac{db}{d\log t}\right|\le C_{\eta,u_0}\mathcal A_s
+ \quad\text{almost everywhere}.
+\end{equation}
+One can first choose minimizing constants at radii
+$e^{j\eta/2}$, $j\ge1$. On the log interval
+$[(j-1)\eta/2,j\eta/2]$ interpolate linearly between those at
+$e^{j\eta/2}$ and $e^{(j+1)\eta/2}$. The larger radius is at most
+$e^\eta t$, so convexity gives the first estimate. Restricting both
+errors to $B(0,t)$, of mass at least $2u_0 t^s$, bounds the
+difference of the constants by $C_{\eta,u_0}\mathcal A_s$.
+In the second case take $b(t)=0$. In both cases $b(1)=O(\delta)$
+and $\int_{|y|<2t}|f-b(t)|\,d\mu=O_{\eta,u_0}(\delta t^s)$.
+For the latter compare with a minimizer on $B(0,2t)$ on the smaller
+ball. Extend $b$ constantly below one and above $R$.
+
+For $t\to\infty$, $t\le R$, we have
+\begin{equation}\label{medianmatch}
+ T_t=b(t)+o(1),\qquad
+ \int_{|y|<t} P K_s(n-y)\,d\mu(y)=P(V_\infty-b(t))+o(1).
+\end{equation}
+The first formula follows from
+$0=\int H_t\,d\nu_t=\int\chi_t^2(f-T_t)\,d\mu+\int G_t\,d\nu_t$
+by \eqref{outer} and $\int\chi_t^2\,d\mu\ge2u_0 t^s$.
+In the second, replacing the ball by $\chi_t$ costs $o(1)$ by
+rescaling and oddness on the centered line. Now use the definition
+of $V_t$ and its convergence estimate. For bounded $1\le t\le B$
+the errors in \eqref{medianmatch} are $O_B(1)$.
+
+Write
+\[
+  U(y)=\frac{P(n-y)}{|n-y|},\quad
+  w(t)=(1+t^2)^{-s/2}\chi_R(t)^2,\quad
+  A(t)=\int_{|y|<t}U(y)\,d\mu(y),
+\]
+where $\chi_R(t)$ denotes its radial profile. We have
+$w(t)A(t)=o(1)$ for $t\to\infty$, $t\le R$, by the centered line
+limit and oddness. Use the original expansion of
+$\tr_P B_{\nu_R}(n)$ before completing the square. It gives
+\begin{align}
+ \tr_P B_{\nu_R}(n)
+  &=|P(V_R-T_R)|^2+\tr_P L_R
+       -2\int w(|y|)U(y)\cdot(f(y)-T_R)\,d\mu(y).
+ \label{orig}
+\end{align}
+In the integral write $w(|y|)=\int_{|y|}^\infty(-w'(t))\,dt$
+and split $f(y)-T_R$ at $b(t)$. The term involving $b(t)-T_R$
+is
+\begin{align*}
+ &\int_0^\infty(-w'(t)) A(t)\cdot(b(t)-T_R)\,dt\\
+ &\quad=P\left(\int K_s(n-y)\chi_R(y)^2\,d\mu(y)\right)
+             \cdot(b(R)-T_R)\\
+ &\qquad+\int_1^R\left(w(t)A(t)
+             -\int_{|y|<t}P K_s(n-y)\,d\mu(y)\right)\cdot b'(t)\,dt .
+\end{align*}
+Indeed integrate $-w'$ against $b(t)-T_R$ first and use Fubini,
+noting that $\chi_R=1$ on $[0,R]$.
+
+The boundary product is $o(1)(1+\delta\log R)$ by
+\eqref{medianmatch}, $|b(R)|=O(1+\delta\log R)$ and
+$\int K_s(n-y)\chi_R^2\,d\mu=V_R-T_R-w_R$.
+The remaining integral equals
+\[
+ \tfrac12|P(V_\infty-b(R))|^2
+ -\tfrac12|P(V_\infty-b(1))|^2+o(1)(1+\delta\log R)
+\]
+by \eqref{medianmatch} and $|b'(t)|\le C_{\eta,u_0}\delta/t$.
+Here and below an error $o(1)(1+\delta\log R)$ means one whose
+ratio to $1+\delta\log R$ tends to zero. The estimate follows
+by using bounded errors on each fixed interval $[1,B]$, and
+errors as small as desired beyond $B$. By the centered line at
+unit scale, $P V_\infty\to0$ from the integral-one subtraction
+in Section~\ref{onecompact}. Hence the second square tends to
+zero. The first square cancels the corresponding term of
+\eqref{orig}, up to $o(1)(1+\delta\log R)$ by \eqref{medianmatch}.
+
+Put
+\[
+ E(t)=\int_{|y|<t}|U(y)\cdot(f(y)-b(t))|\,d\mu(y).
+\]
+In the first case $E(t)\le e^\eta\mathcal A_s t^s$ for $1\le t\le R$.
+In the second,
+$E(t)\le 2t^s D_P(t)\|P f\|_{L^\infty(\mu)}$, since
+$|U(y)|\le |Py|/|y|$. In either case the portions of
+$\int(-w')E$ below one and above $R$ cost $O_{\eta,u_0}(\delta)$
+by the bounds on the unit and doubled outer balls. For
+$1<t<R$ use $-w'(t)\le s t^{-1-s}$. We obtain
+\begin{equation}\label{outercost}
+ \tr_P B_{\nu_R}(n)\le
+ \pi^2 D_P(R)^2 +2s\int_1^R E(t)t^{-s}\frac{dt}{t}
+                         +o(1)(1+\delta\log R).
+\end{equation}
+
+\subsection{The contribution of a logarithmic shell}
+For an interval $I\subset(0,\infty)$ write
+\[
+ \mathcal E(I)=\iint_{\max(|y|,|z|)\in I}
+        \tr_P\KK_s(n,y,z)\,d\mu(y)d\mu(z).
+\]
+If $t\le R$, $t\to\infty$ and $D_P(t)\to u>0$, then
+\begin{equation}\label{shell}
+ \liminf\frac{\mathcal E([t,\mathrm e t))}{\delta}\ge 2\pi^2u^2 ,
+ \qquad \mathrm e=\exp(1).
+\end{equation}
+Rescaling by $t$ replaces $n$ by $n/t$ and leaves the integral
+invariant by homogeneity.
+Restrict first to configurations with the smaller scaled radius and
+the separation both at least $\eta>0$. On this compact range of
+lengths write
+\[
+ \tr_P\KK_{1-\delta}=\tr_P\KK_1
+        -\delta\,\tr_P(\partial_s\KK_s)|_{s=1}+O_\eta(\delta^2).
+\]
+The zeroth-order term and the part outside the restriction are
+nonnegative. The derivative passes to the limit, since it is a
+continuous function of the scalar products, projected scalar
+products and lengths on this range, with uniform continuity
+independent of dimension.
+The cutoff boundaries are negligible on the limiting pair of lines.
+
+For a collinear triple with successive gaps $a,b$ the projected
+trace at height zero, with common unit direction $v$, is
+\[
+ |Pv|^2\frac{a^s+b^s-(a+b)^s}{(ab(a+b))^s}.
+\]
+At $s=1$ its negative derivative is
+$|Pv|^2((a+b)\log(a+b)-a\log a-b\log b)/(ab(a+b))$.
+It is nonnegative. Thus we can let $\eta\downarrow0$.
+Put $H(t)=-t\log t-(1-t)\log(1-t)$ for $0<t<1$.
+For sources on the same ray write the larger radius as $r$ and
+the smaller as $rt$. The radial factor is $dr/r$ and the remaining
+integral is $\int_0^1 H(t)/(t(1-t))\,dt=\pi^2/3$, by expansion of
+$1/(1-t)$ and symmetry. For opposite rays, writing the smaller
+radius as $rv$, the remaining integral is
+\[
+ \int_0^1 \frac{(1+v)\log(1+v)-v\log v}{v(1+v)}\,dv
+    =\int_0^{1/2}\frac{H(t)}{t(1-t)}\,dt=\frac{\pi^2}{6}
+\]
+by $t=v/(1+v)$. Each case has multiplicity four from the choice
+of the larger source and its sign. Since $\int_1^{\mathrm e}dr/r=1$,
+and $c^2|Pv|^2\to u^2$, the limiting contribution is $4u^2(\pi^2/3+\pi^2/6)=2\pi^2 u^2$.
+
+\subsection{The comparison across shells}
+\begin{proof}[Proof of Proposition~\ref{crossing}]
+On each complete shell $[t,\mathrm e t)\subset[B,R]$,
+for $B$ and the sequence index sufficiently large,
+\[
+ \mathcal E([t,\mathrm e t))\ge
+    2s\int_t^{\mathrm e t} E(r)r^{-s}\frac{dr}{r}+\alpha\delta
+\]
+with some fixed $\alpha>0$. Indeed any failing sequence with
+$t\to\infty$ admits a subsequence with $D_P(t)\to u\ge u_0$ and
+$D_P(rt)\to u$ uniformly on $1\le r\le\mathrm e$. The lower limit
+in \eqref{shell} is at least $2\pi^2u^2$. The upper limit of the
+integral including its prefactor, divided by $\delta$, is at most
+$2e^\eta L$ in the first case and $4uL$ in the second. Both gaps
+are bounded below by a positive constant for $u_0\le u\le1/2$.
+
+Start the successive shells at $B$. The projected trace bounds their
+sum and the inner term in \eqref{inner} together from above since
+$\chi_R=1$ on $[0,R]$ and all omitted contributions are nonnegative.
+In \eqref{outercost} the cost below $B$ and on the last incomplete
+shell is $O_B(\delta)$. Cancel the costs of the complete shells to get
+\[
+ u_*^2\left(\int_{-B}^B\frac{dt}{1+t^2}\right)^2+\alpha\delta\log R
+ \le \pi^2D_P(R)^2+o_B(1)(1+\delta\log R).
+\]
+Since $D_P(R)\le1/2$, the quantity $\delta\log R$ stays bounded.
+Thus the stopping radius precedes $\exp(\delta^{-2})$ and has
+$D_P(R)=u_0$. Pass to the limit and then let $B\to\infty$ to obtain
+$u_*^2\le u_0^2$, a contradiction.
+\end{proof}
+
+\subsection{Weak fields and growth}
+\begin{proof}[Proof of Theorem~\ref{osc} and the growth limit in
+Theorem~\ref{orderone}]
+If the upper bound for $W_*$ fails, normalize $\Lambda_s(\mu)=1$
+and arrange by translation and dilation that a unit ball centered
+at zero has mass tending to one, with
+$\mathcal A_s/\delta\to L<\pi^2/4$. Lemma~\ref{linecompact}
+gives a line of density at most $1/2$ carrying mass one in the
+closed unit ball. Thus it passes through zero and has density $1/2$.
+Proposition~\ref{crossing} with the full horizontal projection gives
+$L\ge\pi^2/4$, a contradiction. For continuous ambient densities
+of compact support we have $\mathcal A_s\le M\Lambda_s$, so
+$D_*\le W_*$.
+
+For sharpness use Lemma~\ref{trace} on a line with $h(t)=|t|$.
+There $f(t)=c_s|t|^{-\delta}$, and comparison at $n$ using
+\eqref{poisson} gives
+\[
+ c_s\,\mathrm B(s/2,1/2)=\rho_1(s).
+\]
+Indeed the normal integral on the limiting profile is
+$c_s\int_{\R}|t|^{s-1}(1+t^2)^{-(s+1)/2}\,dt$, and the trace
+approaches $\operatorname{sgn}(t)$ with a uniform bound.
+The support bound of the truncated profiles is at most $1+o(1)$
+as $N\to\infty$ and their mass in the unit ball tends to $2c_s/s$.
+Smooth in the ambient space first as in \eqref{boost}, noting
+that the boundary of the unit ball has zero mass for every profile.
+Since $\delta(2c_s/s)\to4/\pi^2$, this gives the desired lower
+bound for $D_*$, uniformly in dimension.
+\end{proof}
+
+One consequence is a sharp bound in terms of the usual mean
+oscillation. For $1\le p\le2$ let
+\[
+ \mathcal B_p(f)=\sup_{\mu(B)>0}
+     \left(\frac1{\mu(B)}\int_B|f-f_B|^p\,d\mu\right)^{1/p},
+ \qquad f_B=\frac1{\mu(B)}\int_B f\,d\mu ,
+\]
+where $B$ runs over balls. The best constant in
+$\Lambda_s\le D\,\mathcal B_p(f)$ is asymptotic to
+$4/(\pi^2(1-s))$ uniformly over $d,p$. Indeed
+$\mathcal A_s\le\Lambda_s\mathcal B_1(f)$ and
+$\mathcal B_1(f)\le\mathcal B_p(f)\le\mathcal B_2(f)\le\|f\|_\infty$,
+using the variance identity at the last step. The two growth bounds
+just proved give the claim.
+
+\subsection{Mass near a large truncated field}
+We record a dimension-free form of the collapse argument valid for
+weak fields. As in \eqref{trunc}, we use the same representative in
+the truncation and the bound on the support.
+
+\begin{lemma}\label{truncmass}
+Suppose $\Lambda_s\le1$, $1/2\le s<1$, $\|f\|_{L^\infty(\mu)}\to0$
+and $\max(\lambda,\dist(0,\supp\mu))=1$ along a sequence.
+If $|F_f^\lambda(0)|\ge b_0>0$, a fixed ball about zero has mass
+bounded below by a positive constant along the sequence.
+\end{lemma}
+\begin{proof}
+Otherwise pass to a subsequence for which every fixed ball has
+mass tending to zero. Put $E=B(0,8)$. Define the exterior field
+$H(x)$ on $B(0,4)$ by \eqref{trunc}, integrating over $y\notin E$
+instead of $|x-y|>\lambda$. At zero the difference from
+$F_f^\lambda(0)$ is bounded by $\mu(E)$ since only distances at
+least one contribute. The oscillation of $H$ on $B(0,4)$ tends to
+zero. The part at distances up to a fixed $D>16$ has vanishing
+mass, and the tail costs $O(1/D)$ by the kernel difference estimate.
+For Lipschitz tests supported in $B(0,4)$, $f-H$ represents the
+pairing \eqref{weak} restricted to $E\times E$, without any mean
+condition. Indeed, subtract from each test its integral times $\psi$
+to use \eqref{weak}, and then separate the two variables inside
+and outside $E$ in the pairing of the original test.
+
+For $z\in B(0,2)\cap\supp\mu$ set $t_i=6^{-i-1}$,
+$B_i=B(z,3t_i)$ and $\vartheta_i=t_i^{-s}\mu(B_i)$.
+On $B(z,t_i)$ the field
+\[
+ H_i(x)=H(x)+\int_{E\setminus B_i} K_s(x-y)\,d\mu(y)
+\]
+differs from $H(x)$ by at most
+$C(\mu(E)+\sum_{\ell<i}\vartheta_\ell)$, by splitting into
+$E\setminus B_0$ and successive annuli. As long as this is less
+than $b_0/4$, the pairing of $f-H_i$ with $H(0)/|H(0)|$ is at most
+$-b_0/4$ almost everywhere on $B(z,t_i)$ for large sequence index.
+Test the identity restricted to $B_i\times B_i$ with a cutoff equal
+to one on $B_{i+1}$, vanishing outside $B(z,t_i)$, with values
+in $[0,1]$ and Lipschitz constant $2/t_i$. Using
+$|x-y|^{1-s}\le(6t_i)^{1-s}$ gives
+\[
+ \mu(B_{i+1})\le C_{b_0}t_i^{-s}\mu(B_i)^2,\qquad
+ \vartheta_{i+1}\le C'_{b_0}\vartheta_i^2 .
+\]
+The constants are independent of dimension. Since
+$\vartheta_0\le6\mu(E)\to0$, the iterates decrease at least doubly
+exponentially and their sum is arbitrarily small, closing the
+induction. These estimates hold uniformly in $z$. For each single
+measure, covering its support inside $B(0,2)$ at scale $t_i$ requires
+at most $C_d t_i^{-d}$ balls with such centers. Even for arbitrarily
+large finite $d$ the total mass bound tends to zero as $i\to\infty$,
+contradicting $\dist(0,\supp\mu)\le1$.
+\end{proof}
+
+The same argument shows that if the hypotheses of
+Lemma~\ref{linecompact} hold with $\|f\|_\infty\to0$, then the
+distance to the support at zero converges to the distance to the
+limiting line, whenever the distances stay bounded. In fact the
+upper limit inequality follows by convergence on fixed balls meeting
+the line. If the reverse inequality fails, choose nearest points $z_j$
+and take a subsequence along which they converge to $z\notin L$.
+This uses only rotations in the remaining directions after fixing
+the coordinates of the line, since each $z_j$ adds at most one
+direction.
+
+Take $r>0$ with $\overline{B(z,2r)}\cap L=\varnothing$.
+Then $m_j=\mu_j(B(z_j,2r))\to0$ and
+$|F_{f_j}^r(z_j)|\to\pi c$ by \eqref{trunc} and the argument
+for \eqref{linefield}, since the cutoff boundary misses the line.
+Put $\lambda_j=\sqrt{m_j}>0$. For large $j$,
+\[
+ |F_{f_j}^{\lambda_j}(z_j)-F_{f_j}^r(z_j)|
+       \le\lambda_j^{-s_j}m_j\le\sqrt{m_j}.
+\]
+Center at $z_j$ and rescale by $\lambda_j$. The inner radius
+becomes one, the center is on the support, and the field has length
+tending to $\pi c$. Yet every fixed ball has rescaled mass at most
+$\sqrt{m_j}$ for large $j$. This contradicts Lemma~\ref{truncmass}.
+
+\subsection{The sharp dependence on the two radii}
+\begin{proof}[Proof of Theorem~\ref{truncsharp} and the field limit
+in Theorem~\ref{orderone}]
+Let $N$ be any norm and normalize its minimum on the Euclidean unit
+sphere to one. Write $b$ for its maximum and $\kappa_\perp$ for
+\eqref{orth}. Then
+\[
+ 1\le\kappa_\perp\le b,\qquad \kappa_\perp\ge b-1 .
+\]
+Indeed project a maximizing vector orthogonally to the complement
+of a minimizing vector. The norm drops by at most one and the
+Euclidean length does not increase.
+
+First assume $b$ stays bounded. Normalize
+$M_N=\|N(f)\|_{L^\infty(\mu)}=\delta$. A zero value forces
+$\mu=0$ by Theorem~\ref{osc}. By that theorem and
+$\mathcal A_s\le\Lambda_s\|f\|_\infty$ we have
+$\Lambda_s\le C$ uniformly. We may divide by a fixed $C\ge1$ in
+the compactness and collapse lemmas and restore mass units afterward.
+
+Consider observations translated to zero and scaled so
+$\max(\lambda,\dist(0,\supp\mu))=1$, with $\lambda>0$. If
+$N(F_f^\lambda(0))$ stays bounded below by a positive constant,
+Lemma~\ref{truncmass} supplies a fixed ball with mass bounded below.
+Indeed after division the Euclidean lower bound loses at most
+$C\sup b$. Apply Lemma~\ref{linecompact} after a fixed additional
+dilation to put the ball at unit scale. In the original units we
+obtain a line of density $c>0$ and direction $v$, with distance
+$a\in[0,1]$ from zero. By the argument following Lemma~\ref{truncmass},
+$D_j=\dist(0,\supp\mu_j)\to a$. Pass to a subsequence with
+$\lambda=1$ throughout or $\lambda<1$ throughout. In the latter
+case $D_j=1$.
+
+For any bounded sequence of radii $r_j\ge\lambda$ we have
+\begin{equation}\label{linecut}
+ F_f^{r_j}(0)=2c\, n_0\,\arcsin\big(\min(1,D_j/r_j)\big)+o(1),
+\end{equation}
+where $n_0$ is the unit vector from the foot on the limiting line
+toward zero. If $a=0$, use any horizontal unit vector perpendicular
+to $v$. To see this, normalize a fixed cutoff of positive limiting
+integral to obtain the test in \eqref{trunc}. Its field pairing
+tends to zero. The tail after subtraction costs $O(1/T)$ uniformly.
+Pass to a subsequence with $r_j\to r$. On bounded balls the retained
+kernel is uniformly bounded since the contributing distances are at
+least one. The cutoff boundaries have zero limiting mass, so the
+argument for \eqref{linefield} gives the ordinary symmetric integral
+over the truncated line. The tangent part cancels. When $a>0$ the
+normal integral is $c\int_{\R}a/(a^2+t^2)\,dt$ if $r\le a$.
+For $r>a$ it omits $|t|\le\sqrt{r^2-a^2}$, leaving
+$2c\arcsin(a/r)$. For $a=0$ the integral vanishes by symmetry.
+This proves \eqref{linecut} since $\max(D_j,r_j)\ge1$.
+
+Translate the origin to the foot on the limiting line and choose
+a dual vector $z$ satisfying $z\cdot v=N(v)$ and
+$|z\cdot w|\le N(w)$ for all $w$. Then $1\le|z|\le b$.
+Apply the second part of Proposition~\ref{crossing} to projection
+onto $\R z$, passing to a subsequence on which $N(v)$ and $|z|$
+converge. The limiting weighted density is $\lim cN(v)/|z|$,
+and the projected support bound is at most $\delta/|z|$. The
+fixed mass normalization cancels on both sides. Thus
+\begin{equation}\label{direction}
+ \frac{\pi^2 c}{2}N(v)\le 1+o(1),\qquad
+ 2c N(n_0)\le \frac4{\pi^2}\kappa_\perp+o(1).
+\end{equation}
+Equations~\eqref{linecut} and~\eqref{direction} give the claimed
+upper bound for $q=0$. In fact a violating sequence would have
+$N(F_f^\lambda(0))$ bounded below and the argument would apply.
+In particular a truncation with distance divided by radius tending
+to zero has value $o(1)$ in this normalization.
+
+If $b\to\infty$, apply this one-sided bound for the Euclidean norm
+and use $b/\kappa_\perp\to1$. Subsequences cover all norm sequences.
+For $\tau=1$ this gives the unrestricted bound for $F_f^0$ because
+off the support the truncation is exact once $\lambda$ is small.
+
+We now prove the approximation \eqref{profile}. It suffices to take
+the Euclidean norm, since $b/\kappa_\perp\le2$ after the normalization
+above and $\|f\|_\infty\le M_N$. Suppose the Euclidean approximation
+fails with $\|f\|_\infty=\delta$. Translate the observation to zero
+and put $D_j=\dist(0,\supp\mu_j)$. If $\lambda<D_j$ the formula
+is exact. Otherwise normalize $\lambda=1$.
+When $D_j\to0$, the term involving $F_f^0$ is $o(1)$ by the
+unrestricted bound just proved, and $F_f^\lambda(0)=o(1)$ by
+the bound with $\tau=D_j$. In the remaining case we may assume
+$D_j\to a>0$. A counterexample requires at least one of the two
+fields to stay bounded below along a subsequence. Since
+$F_f^0(0)=F_f^{D_j/2}(0)$ in this case, applying
+Lemma~\ref{truncmass} at scale one or at scale $D_j$, respectively,
+gives positive mass in a fixed ball. After dividing the masses and fields by the fixed
+growth bound as before, we can therefore use the same line limit
+for both observations and then restore the mass units. For $F_f^0(0)$ the retained kernel on bounded
+balls is uniformly bounded since $D_j\ge a/2$. Its limit is
+$\pi c n_0$, while \eqref{linecut} gives $2c n_0\arcsin(a)$ for
+the other field. Their difference with the factor in \eqref{profile}
+tends to zero, proving the approximation.
+
+For $q>0$ apply \eqref{profile} to both radii. Put
+$u=\min(1,\dist(x,\supp\mu)/\lambda)$. Since
+$\min(1,q\dist(x,\supp\mu)/\lambda)\ge qu$ and $u\le\tau$,
+the difference of the angles is at most
+\[
+ \arcsin u-\arcsin(qu)\le\arcsin\tau-\arcsin(q\tau)
+\]
+by monotonicity. Together with the unrestricted bound for $F_f^0$,
+this proves the upper bound for annuli, uniformly in $q,\tau$.
+
+For the lower bound take orthogonal unit vectors $v,n_0$ with
+$N(n_0)/N(v)=\kappa_\perp$. Use the even line profiles from the
+proof of Theorem~\ref{osc} on $\R v$. Their full field at $n_0$
+tends to $\rho_1(s)n_0$, so smoothing gives
+$C_N(d,s)\ge\kappa_\perp\rho_1(s)$, proving the field limit.
+For the truncated problem take $\tau>0$, $0<t<\tau$, observe at
+$tn_0$ and use $\lambda=1$. As the profile cutoffs recede, the
+distance to the support tends to $t$, which leaves the required
+strict margin. For each profile smooth first in ambient space.
+The sphere boundaries have zero mass on the line and the ordinary
+support bound after smoothing converges to the bound for the
+profile. The limiting field is
+\[
+ c_s n_0\int_{\sqrt{1-t^2}<|u|\le\sqrt{q^{-2}-t^2}}
+      \frac{t|u|^{s-1}}{(u^2+t^2)^{(s+1)/2}}\,du
+ =2c_s n_0\int_{\arccos(t)}^{\arccos(qt)}
+                         \sin^{s-1}\theta\,d\theta
+\]
+by $u=t\tan\theta$ on the positive ray, with infinite outer
+radius for $q=0$. The limiting support bound is at most $N(v)$.
+Let $t\uparrow\tau$. In fact the gamma reflection formula and
+$c_s\mathrm B(s/2,1/2)=\rho_1(s)$ give
+$c_s=1/(\pi\tan x)$ with $x=\pi\delta/2$. Since
+$\sin^{s-1}\theta\ge1$, we obtain the explicit lower bound
+\[
+ \delta\frac{C_N^{\rm tr}(d,s;\tau,q)}{\kappa_\perp}
+     \ge\frac4{\pi^2}\frac{x}{\tan x}
+             \big(\arcsin\tau-\arcsin(q\tau)\big).
+\]
+This holds also for $\tau=0$. As $x/\tan x\to1$ it proves the
+required lower bound uniformly in both parameters.
+\end{proof}
+
+Uniform relative error would fail even where the leading
+coefficient is positive. Put $\tau=1$, $q=\cos\alpha$ and take
+$\alpha=\exp(-1/\delta^2)$. The preceding line integral includes
+the whole interval $[0,\alpha]$ in the limit $t\uparrow1$.
+Since $\sin^{-\delta}\theta\ge\theta^{-\delta}$ there, the ratio
+of the normalized constant to $4\alpha/\pi^2$ is at least
+\[
+ \frac{x}{\tan x}\,\frac{\alpha^{-\delta}}{1-\delta}
+       \longrightarrow\infty,\qquad x=\pi\delta/2 .
+\]
+
+\subsection{Signed mixtures of truncations}
+The same profile gives a formula for arbitrary radial mixtures.
+Let $\nu$ be a finite signed Borel measure on $(0,\infty)$ of total
+variation at most one. Denote by $C_{N,\nu}(d,s)$ the optimal
+constant for
+\[
+ \sup_{x\in\R^d}N\left(\int F_f^\lambda(x)\,d\nu(\lambda)\right)
+       \le C_{N,\nu}(d,s)\|N(f)\|_{L^\infty(\mu)}
+\]
+in the weak field class. The integrand is measurable in $\lambda$
+by \eqref{trunc} and bounded for $s$ sufficiently close to one.
+Uniformly over $d,N,\nu$ we have
+\[
+ (1-s)\frac{C_{N,\nu}(d,s)}{\kappa_\perp(N)}
+ =\frac2\pi\sup_{r>0}
+       \left|\int g(r/\lambda)\,d\nu(\lambda)\right|+o(1).
+\]
+Indeed, integrate \eqref{profile} and use the unrestricted field
+bound. Conversely, for each $r>0$ use the full-field line examples
+above. By dilating after smoothing we can make the observation
+distance exactly $r$, without changing the full-field ratio, which
+approaches $\kappa_\perp\rho_1(s)$ or larger. Apply \eqref{profile}
+and take the supremum in $r$. This also proves the same formula in
+the class of continuous ambient densities of compact support.
+
+\section*{Acknowledgment}
+I asked for a comparison with the strongest results on the original
+problem, for a search for methods that could extend them and for
+closely related results to be treated together. Astra, an AI assistant
+from OpenAI, selected the asymptotic question, developed the flux
+argument, the shell comparison and the extension to general
+norms and weak fields, checked the proofs and references, and wrote
+the manuscript.
+
+\begin{thebibliography}{99}
+\fontsize{11bp}{16bp}\selectfont
+\raggedright
+\setlength{\itemsep}{4bp}
+\setlength{\parsep}{0pt}
+\bibitem{EN}
+V. Eiderman and F. Nazarov,
+On the maximum principle for the Riesz transform,
+in \emph{50 Years with Hardy Spaces},
+Oper. Theory Adv. Appl. \textbf{261}, Birkhäuser, 2018, 257--266.
+\arxiv{1701.04500}.
+\bibitem{IM}
+P. Ivanisvili (curator),
+\href{https://github.com/paatai/nazarov-problems/blob/600269d1df9f0367ff5b98432a597469b489391f/paper/riesz-max-principle/main.pdf}{The maximum principle for Riesz transforms
+below codimension one: sharp planar constants and lower bounds},
+version 2, December 2026. See Theorems A--C, Theorem 3.4,
+Proposition 3.7 and Section 8.3, Question 4.
+\bibitem{IC}
+P. Ivanisvili (curator),
+\href{https://github.com/paatai/nazarov-problems/blob/600269d1df9f0367ff5b98432a597469b489391f/paper/reflectionless-below-codimension-one/main.pdf}{Reflectionless measures for
+Riesz transforms of codimension slightly larger than one},
+version 1.1, December 2026. See Theorems 1--3 and Sections 3--9.
+\bibitem{IL}
+P. Ivanisvili (curator),
+\href{https://github.com/paatai/nazarov-problems/blob/600269d1df9f0367ff5b98432a597469b489391f/paper/reflectionless-codimension-one-growth/main.pdf}{Reflectionless measures
+of codimension one without a lower mass bound},
+December 2026. See Theorem 3.
+\bibitem{JN}
+B. Jaye and F. Nazarov,
+Reflectionless measures for Calderón--Zygmund operators I:
+general theory, \emph{J. Anal. Math.} \textbf{135} (2018), 599--638.
+\arxiv{1409.8556}.
+\bibitem{N}
+Z. Nie, \href{https://github.com/GhoulRabbit/riesz-transform-maximum-principle/blob/6ff3af9f067e380f965f34ee3d57a52573063a20/paper.pdf}{The maximum principle for Riesz transforms and its failure under
+projection}, preprint, version 1.0, December 2026. See Theorems 1.1,
+1.3--1.5 and Sections 2--5, 7 and 8.
+\end{thebibliography}
+\end{document}
